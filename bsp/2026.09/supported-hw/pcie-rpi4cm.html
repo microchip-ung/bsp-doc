@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>LAN966x / LAN969x PCIe Endpoint with Raspberry PI 4 CM as external CPU :: Microchip UNG BSP Documentation</title>
+    <meta name="generator" content="Antora 3.1.14">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="icon" href="../../../_/img/favicon.ico" type="image/x-icon">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="../../..">Microchip UNG BSP Documentation</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="bsp" data-version="2026.09">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="../index.html">BSP Releases</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">ReadMe</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../release-notes/nav.html">Release Notes</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../introduction.html">Introduction</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../getting-started.html">Getting started</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../building/buildroot-build.html">Buildroot Build</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../building/yocto-build.html">Yocto Build</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../bootloader.html">Bootloader</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Supported HW</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="lan966x.html">LAN966x</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan966x-boot.html">Booting</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan966x-tfa.html">SecureBoot</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan966x-tfa_ctl.html">TFA_CTL</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan966x-overlays.html">Overlays</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan966x-flexcom.html">FLEXCOM</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan966x-usart.html">USART</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan966x-spi.html">SPI</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan966x-i2c.html">I2C</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan966x-qspi.html">QSPI</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan966x-mmc.html">MMC</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan966x-pinctrl.html">GPIO</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan966x-mcan.html">MCAN</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan966x-wdt.html">Watchdog Timer</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan966x-aes-sha.html">Crypto HW Accelerators</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan966x-otp.html">OTP Configuration from Linux userspace</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan966x-udphs.html">UDPHS - USB Device</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="sparx5.html">Sparx5</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="sparx5-boot.html">Booting</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="sparx5-qusxgmii.html">QUSXGMII</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="sparx5-wdt.html">Hardware Watchdog</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="lan969x.html">LAN969x</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan969x-boot.html">Booting</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan969x-usxgmii.html">USXGMII</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan969x-tfa.html">SecureBoot</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan969x-verified-boot.html">Verified Boot</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan969x-flexcom.html">FLEXCOM</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan969x-usart.html">USART</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan969x-spi.html">SPI</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan969x-i2c.html">I2C</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan969x-qspi.html">QSPI</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan969x-mmc.html">MMC</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan969x-pinctrl.html">GPIO</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan969x-sgpio.html">SGPIO</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan969x-mcan.html">MCAN</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="sparx5-wdt.html">Hardware Watchdog</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan969x-otp.html">OTP Configuration from Linux userspace</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan969x-usb.html">USB Host Device</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="lan9645x.html">LAN9645x</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan9645x-host-use.html">Using LAN9645x with a host board</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="peripherals_overview.html">Peripherals Overview</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="device_tree_link_modes.html">Device Tree Link Modes</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="create-secureboot.html">Creating SecureBoot Images</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="restore-secureboot.html">Restoring SecureBoot Images</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="secureboot-monitor-mode.html">SecureBoot Monitor Mode</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="pcie-rpi4cm.html">PCIe Endpoint with RPI CM4</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="lan966x-spi-host.html">LAN9662 as a SPI host</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="otp-fields.html">Common OTP fields</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../network_overview.html">Network</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tools_overview.html">Tools</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../front_ports.html">Front Ports</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tuning_performance.html">Tuning Network Performance</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">L2 Bridge</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../bridge_configuration.html">Bridge Configuration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Frame Forwarding</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../forwarding_overview.html">Forwarding Overview</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../frame_meta_data.html">Frame Metadata</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../tc/tc-intro.html">TC Introduction</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../tc/tc-flower-vcap.html">TC and VCAP</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../vcap_tool.html">VCAP tool</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Ingress</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../basic_qos.html">Basic QoS</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../dcb_qos.html">DCB QoS Classification</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../tc/tc-is1.html">Classification (IS0/IS1)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../tc/tc-is2.html">ACL (IS2)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../policing.html">Policing</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="../policing_bum_lan9645x.html">BUM Policer (LAN9645X)</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Egress</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../scheduling.html">Scheduling</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../frame_preemption.html">Frame Preemption (deprecated)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../frame_preemption_upstream.html">Frame Preemption</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../shaping.html">Shaping</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../tc/tc-es2.html">Egress ACL (ES2)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../tc/tc-etag.html">Basic VLAN tagging</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../tc/tc-es0.html">Rewriter VLAN tagging (ES0)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../psfp.html">PSFP</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../frer.html">FRER</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="../frer_lan966x.html">LAN966x FRER</a>
+  </li>
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="../frer_lan9645x.html">LAN9645x FRER</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../cqf.html">CQF</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../l3_unicast_routing.html">L3 Unicast Routing</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Protection switching</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../mrp.html">MRP</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../cfm.html">CFM</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../ptp.html">PTP</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ptp_over_hsr.html">PTP over HSR</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../redbox.html">HSR/PRP</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../xdp.html">eXpress Data Path (XDP)</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../port_security.html">802.1X Port Security</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">BSP Releases</span>
+    <span class="version">2026.09</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../index.html">BSP Releases</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">2026.09</a>
+        </li>
+        <li class="version">
+          <a href="../../2026.06/index.html">2026.06</a>
+        </li>
+        <li class="version">
+          <a href="../../2026.03/index.html">2026.03</a>
+        </li>
+        <li class="version">
+          <a href="../../2025.12/index.html">2025.12</a>
+        </li>
+        <li class="version">
+          <a href="../../2025.09/index.html">2025.09</a>
+        </li>
+        <li class="version">
+          <a href="../../2025.06/index.html">2025.06</a>
+        </li>
+        <li class="version">
+          <a href="../../2025.06-1/index.html">2025.06-1</a>
+        </li>
+        <li class="version">
+          <a href="../../2025.03/index.html">2025.03</a>
+        </li>
+        <li class="version">
+          <a href="../../2024.12/index.html">2024.12</a>
+        </li>
+        <li class="version">
+          <a href="../../2024.09/index.html">2024.09</a>
+        </li>
+        <li class="version">
+          <a href="../../2024.06/index.html">2024.06</a>
+        </li>
+        <li class="version">
+          <a href="../../2024.03/index.html">2024.03</a>
+        </li>
+        <li class="version">
+          <a href="../../2024.03-1/index.html">2024.03-1</a>
+        </li>
+        <li class="version">
+          <a href="../../2023.12/index.html">2023.12</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <a class="title" href="#">Older (on AWS)</a>
+      <ul class="versions">
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2023.09-1.html">2023.09-1</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2023.09.html">2023.09</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2023.06.html">2023.06</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2023.03.html">2023.03</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2022.12.html">2022.12</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2022.09.html">2022.09</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2022.06.html">2022.06</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2022.03.html">2022.03</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2021.12.html">2021.12</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2021.09.html">2021.09</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">BSP Releases</a></li>
+    <li>Supported HW</li>
+    <li><a href="pcie-rpi4cm.html">PCIe Endpoint with RPI CM4</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">2026.09</button>
+  <div class="version-menu">
+    <a class="version is-current" href="pcie-rpi4cm.html">2026.09</a>
+    <a class="version" href="../../2026.06/supported-hw/pcie-rpi4cm.html">2026.06</a>
+    <a class="version" href="../../2026.03/supported-hw/pcie-rpi4cm.html">2026.03</a>
+    <a class="version" href="../../2025.12/supported-hw/pcie-rpi4cm.html">2025.12</a>
+    <a class="version" href="../../2025.09/supported-hw/pcie-rpi4cm.html">2025.09</a>
+    <a class="version" href="../../2025.06/supported-hw/pcie-rpi4cm.html">2025.06</a>
+    <a class="version" href="../../2025.06-1/supported-hw/pcie-rpi4cm.html">2025.06-1</a>
+    <a class="version" href="../../2025.03/supported-hw/pcie-rpi4cm.html">2025.03</a>
+    <a class="version" href="../../2024.12/supported-hw/pcie-rpi4cm.html">2024.12</a>
+    <a class="version" href="../../2024.09/supported-hw/pcie-rpi4cm.html">2024.09</a>
+    <a class="version" href="../../2024.06/supported-hw/pcie-rpi4cm.html">2024.06</a>
+    <a class="version is-missing" href="../../2024.03/index.html">2024.03</a>
+    <a class="version is-missing" href="../../2024.03-1/index.html">2024.03-1</a>
+    <a class="version is-missing" href="../../2023.12/index.html">2023.12</a>
+  </div>
+</div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="3">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">LAN966x / LAN969x PCIe Endpoint with Raspberry PI 4 CM as external CPU</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>This describes how to use the combination of a Raspberry PI 4 Compute Module with the Raspberry PI Compute Module IO
+Board and a Microchip PCIe endpoint board.</p>
+</div>
+<div class="paragraph">
+<p>The following endpoint boards are supported. All three use a Raspberry PI 4 Compute Module as the host CPU; the first
+two mount it on the
+<a href="https://www.raspberrypi.com/products/compute-module-4-io-board/">Raspberry PI Compute Module IO Board</a>.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 30%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 30%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Host board</th>
+<th class="tableblock halign-left valign-top">Board</th>
+<th class="tableblock halign-left valign-top">SoC</th>
+<th class="tableblock halign-left valign-top">Ports exposed to the host</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.raspberrypi.com/products/compute-module-4-io-board/">Raspberry PI Compute Module IO Board</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="lan966x.html#evb_lan9662_nic" class="xref page">EVB-LAN9662-NIC</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LAN9662 (LAN966x)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.raspberrypi.com/products/compute-module-4-io-board/">Raspberry PI Compute Module IO Board</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="lan969x.html#evb_lan9696_24port" class="xref page">EVB-LAN9696-24port</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LAN9696 (LAN969x)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">29</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="lan966x.html#evb_lan9662_carrier" class="xref page">EVB-LAN9662-Carrier</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="lan966x.html#evb_lan9662" class="xref page">EVB-LAN9662</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LAN966x</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The EVB-LAN9662-NIC and EVB-LAN9696-24port boards are pre-configured for PCIe boot mode.</p>
+</div>
+<div class="paragraph">
+<p>Both the Buildroot BSP and the Yocto BSP build an image for this setup. The two build systems use the same U-Boot
+environment layout, so the boot procedure is the same. Only the artifact names differ. See
+<a href="#using-buildroot">Using the Buildroot image</a> and <a href="#using-yocto">Using the Yocto image</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_evb_lan9696_24port_cabling"><a class="anchor" href="#_evb_lan9696_24port_cabling"></a>EVB-LAN9696-24port cabling</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The EVB-LAN9696-24port does not plug directly into the IO Board&#8217;s PCIe slot. Instead, a PCIe-to-Oculink adapter is
+fitted to the IO Board, and an Oculink cable runs from there to the Oculink connector on the LAN969x EVB.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="../_images/lan969x-pcie-rpi4cm-oculink.jpg" alt="Raspberry PI Compute Module IO Board connected to the LAN969x EVB via an Oculink cable" width="900">
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_resources"><a class="anchor" href="#_resources"></a>Resources</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This configuration uses the Raspberry PI 4 as the host CPU and therefor the device tree used for this setup is the one
+for the Raspberry PI, so you will need to consult the Raspberry PI documentation for details about this SoC.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_kernel_configuration"><a class="anchor" href="#_kernel_configuration"></a>Kernel Configuration</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The configuration used is a very slim version of the standard Raspberry PI 4 configuration.  Only the bare minimum
+needed for a network setup has been added, so you will not be able to use e.g. display, mouse and keyboard combo with
+this configuration.  Instead you will have to use a serial/USB console to a workstation to monitor and interact with the
+system.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_devicetree_configuration"><a class="anchor" href="#_devicetree_configuration"></a>Devicetree Configuration</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The system uses the Raspberry PI 4&#8217;s device tree with a addition of a PCIe device node that hosts all the device tree
+nodes for the PCIe endpoint boards onboard devices.</p>
+</div>
+<div class="paragraph">
+<p>These childnodes are mapped into the PCIe Controllers Bus Window to allow the PCIe SwitchDev driver to access all
+the needed hardware registers via the PCIe Bus.</p>
+</div>
+<div class="paragraph">
+<p>One FIT image holds a device tree for each supported endpoint board, and each device tree has its own FIT
+configuration:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">FIT configuration</th>
+<th class="tableblock halign-left valign-top">Device tree</th>
+<th class="tableblock halign-left valign-top">Board</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>rpi</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bcm2711-rpi-cm4-lan966x.dtb</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">EVB-LAN9662-NIC</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>rpi-lan969x</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bcm2711-rpi-cm4-lan969x.dtb</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">EVB-LAN9696-24port</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pcb8309</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bcm2711-microchip-pcb8309.dtb</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PCB8309</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><code>rpi</code> is the default configuration of the FIT image.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="uboot-env"><a class="anchor" href="#uboot-env"></a>U-Boot Environment</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The boot partition holds a <code>uboot.env</code> file. A valid stored environment replaces the environment compiled into U-Boot,
+so nothing is inherited from the standard <code>rpi.env</code>.</p>
+</div>
+<div class="paragraph">
+<p>These are the variables that select what is booted:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Variable</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pcb</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FIT configuration to boot: <code>rpi</code>, <code>rpi-lan969x</code> or <code>pcb8309</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>loadaddr</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Address where the FIT image is loaded (<code>0x10000000</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bootimage</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">File name fetched by <code>bootcmd_network</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bootcmd</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Boots the bare FIT from the boot partition, root file system on <code>mmcblk1p2</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bootcmd_network</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Boots <code>bootimage</code> over DHCP/TFTP, root file system in RAM</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><code>rootargs_mmc</code> and <code>rootargs_ram</code> set the root file system arguments, and <code>setup</code> builds the final <code>bootargs</code> from
+<code>console</code>, <code>rootargs</code> and <code>bootargs_extra</code>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<code>loadaddr</code> must stay above <code>0x0e000000</code>, which is where <code>bootm</code> copies the device tree out of the FIT image.
+</td>
+</tr>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_selecting_the_endpoint_board"><a class="anchor" href="#_selecting_the_endpoint_board"></a>Selecting the endpoint board</h3>
+<div class="paragraph">
+<p>Set the <code>pcb</code> variable in the U-Boot environment to match the board you have mounted, then save the environment:</p>
+</div>
+<div class="paragraph">
+<p>EVB-LAN9662-NIC:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">setenv pcb rpi
+saveenv</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>EVB-LAN9696-24port:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">setenv pcb rpi-lan969x
+saveenv</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>PCB8309:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">setenv pcb pcb8309
+saveenv</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_resetting_the_endpoint_board"><a class="anchor" href="#_resetting_the_endpoint_board"></a>Resetting the endpoint board</h3>
+<div class="paragraph">
+<p>For the EVB-LAN9696-24port you need to reset the board with its reset button just before U-Boot boots the kernel on the
+RPi4 CM.</p>
+</div>
+<div class="paragraph">
+<p>The RPi4 cannot reset the LAN969x SoC without also resetting the PCIe link, so the reset has to happen before the PCIe
+connection is initialized.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="using-buildroot"><a class="anchor" href="#using-buildroot"></a>Using the Buildroot image</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The BSP release file <code>mchp-brsdk-arm64-&lt;version&gt;.tar.gz</code> contains the image file <code>rpi4cm.img</code> that is needed to boot the
+system and get the PCIe endpoint enabled.</p>
+</div>
+<div class="paragraph">
+<p>When unpacking the release file mentioned above you will find the image file here:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">mchp-brsdk-arm64-&lt;version&gt;/arm64-armv8_a-linux-gnu/standalone_rpi/release/rpi4cm.img</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>You will also find a readme file that explains the image content and the boot process:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">mchp-brsdk-arm64-&lt;version&gt;/arm64-armv8_a-linux-gnu/standalone_rpi/release/README.adoc</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Write <code>rpi4cm.img</code> to the CM4 eMMC or to an SDCard as described in <a href="#writing-emmc">Writing the Raspberry PI 4 CM eMMC</a>
+and <a href="#writing-sdcard">Writing the Raspberry PI 4 CM SDCard</a>. This file is the <code>&lt;image-file&gt;</code> used by the <code>dd</code> commands
+there.</p>
+</div>
+<div class="sect2">
+<h3 id="_buildroot_boot_artifacts"><a class="anchor" href="#_buildroot_boot_artifacts"></a>Buildroot boot artifacts</h3>
+<div class="paragraph">
+<p>The boot partition holds two FIT images:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">File</th>
+<th class="tableblock halign-left valign-top">Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>fit.itb</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kernel and device trees. The root file system is on <code>mmcblk1p2</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>itb-rootfs.itb</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kernel, device trees and a SquashFS root file system.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The Buildroot environment has an extra variable for the second image:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Variable</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bootcmd_ram</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Boots <code>itb-rootfs.itb</code> from the boot partition, root file system in RAM</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>To boot the RAM root file system:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">run bootcmd_ram</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>To boot a single configuration by hand:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">run rootargs_mmc ; run setup ; load mmc 0:1 ${loadaddr} fit.itb ; bootm ${loadaddr}#rpi-lan969x</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The environment is generated from <code>overlays/board/raspberrypi/uboot.env.txt</code> by <code>mkenvimage</code> in <code>post-image.sh</code>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="using-yocto"><a class="anchor" href="#using-yocto"></a>Using the Yocto image</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The Yocto BSP builds this setup with the <code>rpi4cm</code> machine. Build the bootable disk image with:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">MACHINE=rpi4cm bitbake mchp-standalone-gpt-image</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The artifacts are placed in <code>build/tmp-mchp/deploy/images/rpi4cm</code>:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Artifact</th>
+<th class="tableblock halign-left valign-top">Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>mchp-standalone-gpt-image-rpi4cm.rootfs.gpt</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bootable disk image with a FAT32 boot partition and an ext4 root partition</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Image.itb</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bare FIT with kernel and device trees, placed in the boot partition as <code>fit.itb</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>fitImage-mchp-standalone-image-rpi4cm.bin</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FIT with kernel, device trees and the SquashFS root file system</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>u-boot-rpi4cm.bin</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">U-Boot binary</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>uboot.env</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">U-Boot environment</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Write <code>mchp-standalone-gpt-image-rpi4cm.rootfs.gpt</code> to the CM4 eMMC or to an SDCard as described in
+<a href="#writing-emmc">Writing the Raspberry PI 4 CM eMMC</a> and <a href="#writing-sdcard">Writing the Raspberry PI 4 CM SDCard</a>. This
+file is the <code>&lt;image-file&gt;</code> used by the <code>dd</code> commands there.</p>
+</div>
+<div class="sect2">
+<h3 id="_yocto_network_boot"><a class="anchor" href="#_yocto_network_boot"></a>Yocto network boot</h3>
+<div class="paragraph">
+<p>The Yocto boot partition holds only the bare FIT, so use <code>bootcmd_network</code> to boot the FIT that embeds the root file
+system. Serve <code>fitImage-mchp-standalone-image-rpi4cm.bin</code> from your TFTP server and point <code>bootimage</code> at it:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">setenv bootimage fitImage-mchp-standalone-image-rpi4cm.bin
+saveenv
+run bootcmd_network</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The environment is generated from <code>meta-mchp-ncs/recipes-bsp/u-boot/files/rpi4cm.txt</code> by <code>mkenvimage</code> in
+<code>u-boot-mchp_2021.04.bb</code>.</p>
+</div>
+<div class="paragraph">
+<p>For general Yocto build instructions see <a href="../building/yocto-build.html" class="xref page">Building Yocto BSP from Source</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="image-file"><a class="anchor" href="#image-file"></a>Disk image file name</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The two build systems name the bootable disk image differently:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Build system</th>
+<th class="tableblock halign-left valign-top">Disk image file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Buildroot</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>rpi4cm.img</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yocto</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>mchp-standalone-gpt-image-rpi4cm.rootfs.gpt</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The <code>dd</code> commands in the next two sections write <code>&lt;image-file&gt;</code>. Substitute the name from this table.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="writing-emmc"><a class="anchor" href="#writing-emmc"></a>Writing the Raspberry PI 4 CM eMMC</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>First mount the CM4 module on the IO board and put a strap on the J2 pinheaders first position to disable eMMC boot.</p>
+</div>
+<div class="paragraph">
+<p>Clone the RPI usbboot repo and build the tool:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">git clone --depth=1 https://github.com/raspberrypi/usbboot
+cd usbboot
+make</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Attach the RPI4 IO board (with the mounted CM) via a nanoUSB cable (to the USB slave port on the IO Board) and start the
+USB driver:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">sudo ./rpiboot</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Find the new usb device (e.g. /dev/sdX) using <code>lsblk</code></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">lsblk --output NAME,FSTYPE,LABEL,UUID,PARTUUID,MOUNTPOINT</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Write the image to the USB device:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">sudo dd if=&lt;image-file&gt; of=/dev/sdX bs=8M status=progress oflag=direct</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>When done you should have two partitions on the device: a FAT32 boot partition labelled <code>BOOT</code>, and an unlabelled ext4
+root file system.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">lsblk --output NAME,FSTYPE,LABEL,SIZE,UUID,PARTUUID
+
+NAME   FSTYPE LABEL  SIZE UUID                                 PARTUUID
+sda                 29.1G
+├─sda1 vfat   BOOT   256M 4D9B-9EF0                            4429b092-01
+└─sda2 ext4          764M bed286d6-ae1a-4264-92c6-6d52941c1520 4429b092-02</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Mount the boot device in ~/mnt/boot and edit the config.txt file and create an empty ssh file (to enable the ssh server):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">mkdir -p ~/mnt/boot
+sudo mount /dev/sdX1 ~/mnt/boot/
+sudo touch ~/mnt/boot/ssh
+sudo nvim  ~/mnt/boot/config.txt</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In the config.txt file you should add an overlay to enable the USB ports (not the slave USB port) and a uart setting to
+enable the serial console via the PIN header, and enable uart support for the second stage bootloader (to get the
+logging out):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">dtoverlay=dwc2,dr_mode=host
+enable_uart=1
+uart_2ndstage=1</code></pre>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_serial_console"><a class="anchor" href="#_serial_console"></a>Serial Console</h3>
+<div class="paragraph">
+<p>To use the serial console to the Linux Kernel running on the Raspberry Pi you can attach a serial/USB converted to the
+J8 connector on the RPI 4 IO Board.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Pin</th>
+<th class="tableblock halign-left valign-top">Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">J8-6</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ground</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">J8-8</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RPI TX</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">J8-10</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RPI RX</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>You should then be able to get to the Linux console and login as root (no password).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_normal_boot"><a class="anchor" href="#_normal_boot"></a>Normal Boot</h3>
+<div class="paragraph">
+<p>Remove the strap on the pinheader and powercycle the Raspberry PI board to start the system.</p>
+</div>
+<div class="paragraph">
+<p>Using the serial console you should be able to login as root and see that you now have a number of available network
+interfaces: 1 on the Raspberry PI IO Board and 4 or 29 depending on the endpoint board.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="writing-sdcard"><a class="anchor" href="#writing-sdcard"></a>Writing the Raspberry PI 4 CM SDCard</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Insert the SDCard into a card reader slot and locate the new device using e.g. <code>dmesg</code> or <code>lsblk</code> and then write the
+image to the new device using <code>dd</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">sudo dd if=&lt;image-file&gt; of=/dev/sdX bs=8M status=progress oflag=direct</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>When done you should have two partitions on the device: a FAT32 boot partition labelled <code>BOOT</code>, and an unlabelled ext4
+root file system.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">lsblk --output NAME,FSTYPE,LABEL,SIZE,UUID,PARTUUID
+
+NAME   FSTYPE LABEL  SIZE UUID                                 PARTUUID
+sda                 29.1G
+├─sda1 vfat   BOOT   256M 4D9B-9EF0                            4429b092-01
+└─sda2 ext4          764M bed286d6-ae1a-4264-92c6-6d52941c1520 4429b092-02</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>You can now boot the system.  You may want to use a serial/USB console as described in the previous section.</p>
+</div>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  This page was built using <a href="https://antora.org">Antora</a>
+</footer>
+<script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>
