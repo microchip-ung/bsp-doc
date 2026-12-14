@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Sparx5 and LAN969x FRER Configuration :: Microchip UNG BSP Documentation</title>
+    <meta name="generator" content="Antora 3.1.14">
+    <link rel="stylesheet" href="../../_/css/site.css">
+    <link rel="icon" href="../../_/img/favicon.ico" type="image/x-icon">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="../..">Microchip UNG BSP Documentation</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="bsp" data-version="2026.12">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="index.html">BSP Releases</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="index.html">ReadMe</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="release-notes/nav.html">Release Notes</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="introduction.html">Introduction</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="getting-started.html">Getting started</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="building/buildroot-build.html">Buildroot Build</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="building/yocto-build.html">Yocto Build</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="bootloader.html">Bootloader</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="bootloader-sparx5.html">Sparx5 boards</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="bootloader-lan969x.html">LAN969x boards</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Supported HW</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="supported-hw/lan966x.html">LAN966x</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-boot.html">Booting</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-tfa.html">SecureBoot</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-tfa_ctl.html">TFA_CTL</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-overlays.html">Overlays</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-flexcom.html">FLEXCOM</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-usart.html">USART</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-spi.html">SPI</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-i2c.html">I2C</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-qspi.html">QSPI</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-mmc.html">MMC</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-pinctrl.html">GPIO</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-mcan.html">MCAN</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-wdt.html">Watchdog Timer</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-aes-sha.html">Crypto HW Accelerators</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-otp.html">OTP Configuration from Linux userspace</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-udphs.html">UDPHS - USB Device</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="supported-hw/sparx5.html">Sparx5</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/sparx5-boot.html">Booting</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/sparx5-qusxgmii.html">QUSXGMII</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/sparx5-wdt.html">Hardware Watchdog</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="supported-hw/lan969x.html">LAN969x</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-boot.html">Booting</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-usxgmii.html">USXGMII</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-tfa.html">SecureBoot</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-verified-boot.html">Verified Boot</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-flexcom.html">FLEXCOM</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-usart.html">USART</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-spi.html">SPI</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-i2c.html">I2C</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-qspi.html">QSPI</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-mmc.html">MMC</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-pinctrl.html">GPIO</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-sgpio.html">SGPIO</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-mcan.html">MCAN</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/sparx5-wdt.html">Hardware Watchdog</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-otp.html">OTP Configuration from Linux userspace</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-usb.html">USB Host Device</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="supported-hw/lan9645x.html">LAN9645x</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan9645x-host-use.html">Using LAN9645x with a host board</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="supported-hw/peripherals_overview.html">Peripherals Overview</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="supported-hw/device_tree_link_modes.html">Device Tree Link Modes</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="supported-hw/create-secureboot.html">Creating SecureBoot Images</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="supported-hw/restore-secureboot.html">Restoring SecureBoot Images</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="supported-hw/secureboot-monitor-mode.html">SecureBoot Monitor Mode</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="supported-hw/pcie-rpi4cm.html">PCIe Endpoint with RPI CM4</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="supported-hw/lan966x-spi-host.html">LAN9662 as a SPI host</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="supported-hw/otp-fields.html">Common OTP fields</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="network_overview.html">Network</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="tools_overview.html">Tools</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="front_ports.html">Front Ports</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="tuning_performance.html">Tuning Network Performance</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="shared_buffers_lan9645x.html">Shared Buffers (LAN9645X)</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">L2 Bridge</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="bridge_configuration.html">Bridge Configuration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Frame Forwarding</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="forwarding_overview.html">Forwarding Overview</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="frame_meta_data.html">Frame Metadata</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="tc/tc-intro.html">TC Introduction</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="tc/tc-flower-vcap.html">TC and VCAP</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="vcap_tool.html">VCAP tool</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Ingress</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="basic_qos.html">Basic QoS</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="dcb_qos.html">DCB QoS Classification</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="tc/tc-is1.html">Classification (IS0/IS1)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="tc/tc-is2.html">ACL (IS2)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="policing.html">Policing</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="policing_bum_lan9645x.html">Storm Policer (LAN9645X)</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Egress</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="scheduling.html">Scheduling</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="frame_preemption.html">Frame Preemption (deprecated)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="frame_preemption_upstream.html">Frame Preemption</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="shaping.html">Shaping</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="tc/tc-es2.html">Egress ACL (ES2)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="tc/tc-etag.html">Basic VLAN tagging</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="tc/tc-es0.html">Rewriter VLAN tagging (ES0)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="psfp.html">PSFP</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="frer.html">FRER</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="frer_lan966x.html">LAN966x FRER</a>
+  </li>
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="frer_lan9645x.html">LAN9645x FRER</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="6">
+    <a class="nav-link" href="frer_sparx5.html">Sparx5/LAN969x FRER</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="cqf.html">CQF</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="l3_unicast_routing.html">L3 Unicast Routing</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Protection switching</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="mrp.html">MRP</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="cfm.html">CFM</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="ptp.html">PTP</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="ptp_over_hsr.html">PTP over HSR</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="ptp_over_prp.html">PTP over PRP</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="redbox.html">HSR/PRP</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="xdp.html">eXpress Data Path (XDP)</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="port_security.html">802.1X Port Security</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">BSP Releases</span>
+    <span class="version">2026.12</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="index.html">BSP Releases</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="index.html">2026.12</a>
+        </li>
+        <li class="version">
+          <a href="../2026.09/index.html">2026.09</a>
+        </li>
+        <li class="version">
+          <a href="../2026.06/index.html">2026.06</a>
+        </li>
+        <li class="version">
+          <a href="../2026.03/index.html">2026.03</a>
+        </li>
+        <li class="version">
+          <a href="../2025.12/index.html">2025.12</a>
+        </li>
+        <li class="version">
+          <a href="../2025.09/index.html">2025.09</a>
+        </li>
+        <li class="version">
+          <a href="../2025.06/index.html">2025.06</a>
+        </li>
+        <li class="version">
+          <a href="../2025.06-1/index.html">2025.06-1</a>
+        </li>
+        <li class="version">
+          <a href="../2025.03/index.html">2025.03</a>
+        </li>
+        <li class="version">
+          <a href="../2024.12/index.html">2024.12</a>
+        </li>
+        <li class="version">
+          <a href="../2024.09/index.html">2024.09</a>
+        </li>
+        <li class="version">
+          <a href="../2024.06/index.html">2024.06</a>
+        </li>
+        <li class="version">
+          <a href="../2024.03/index.html">2024.03</a>
+        </li>
+        <li class="version">
+          <a href="../2024.03-1/index.html">2024.03-1</a>
+        </li>
+        <li class="version">
+          <a href="../2023.12/index.html">2023.12</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <a class="title" href="#">Older (on AWS)</a>
+      <ul class="versions">
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2023.09-1.html">2023.09-1</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2023.09.html">2023.09</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2023.06.html">2023.06</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2023.03.html">2023.03</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2022.12.html">2022.12</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2022.09.html">2022.09</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2022.06.html">2022.06</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2022.03.html">2022.03</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2021.12.html">2021.12</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2021.09.html">2021.09</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="index.html">BSP Releases</a></li>
+    <li><a href="network_overview.html">Network</a></li>
+    <li>L2 Bridge</li>
+    <li>Frame Forwarding</li>
+    <li>Egress</li>
+    <li><a href="frer.html">FRER</a></li>
+    <li><a href="frer_sparx5.html">Sparx5/LAN969x FRER</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">2026.12</button>
+  <div class="version-menu">
+    <a class="version is-current" href="frer_sparx5.html">2026.12</a>
+    <a class="version is-missing" href="../2026.09/index.html">2026.09</a>
+    <a class="version is-missing" href="../2026.06/index.html">2026.06</a>
+    <a class="version is-missing" href="../2026.03/index.html">2026.03</a>
+    <a class="version is-missing" href="../2025.12/index.html">2025.12</a>
+    <a class="version is-missing" href="../2025.09/index.html">2025.09</a>
+    <a class="version is-missing" href="../2025.06/index.html">2025.06</a>
+    <a class="version is-missing" href="../2025.06-1/index.html">2025.06-1</a>
+    <a class="version is-missing" href="../2025.03/index.html">2025.03</a>
+    <a class="version is-missing" href="../2024.12/index.html">2024.12</a>
+    <a class="version is-missing" href="../2024.09/index.html">2024.09</a>
+    <a class="version is-missing" href="../2024.06/index.html">2024.06</a>
+    <a class="version is-missing" href="../2024.03/index.html">2024.03</a>
+    <a class="version is-missing" href="../2024.03-1/index.html">2024.03-1</a>
+    <a class="version is-missing" href="../2023.12/index.html">2023.12</a>
+  </div>
+</div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="3">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Sparx5 and LAN969x FRER Configuration</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>FRER on Sparx5 and LAN969x is configured with the same <code>frer</code> tool and the same
+commands as on LAN966x. The <a href="frer_lan966x.html" class="xref page">LAN966x FRER</a> page describes
+the tool, the compound streams, member streams, ingress flows and VLAN
+configuration, and gives a full example for switch S1, S2 and S4.</p>
+</div>
+<div class="paragraph">
+<p>This page only describes what is different on Sparx5 and LAN969x. Read the
+LAN966x page first, and use the commands on this page in place of the LAN966x
+ones where they differ.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_stream_identification"><a class="anchor" href="#_stream_identification"></a>1. Stream Identification</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Sparx5 and LAN969x have no IS1. The stream is identified in IS0 instead, with
+the <code>vcap</code> tool (see the <a href="vcap_tool.html" class="xref page">VCAP Tool</a> page). The rule uses
+the <code>VCAP_KFS_NORMAL_7TUPLE</code> keyset and the <code>VCAP_AFS_CLASSIFICATION</code> action
+set. The examples below add the rule in the second IS0 lookup (lookup 1).</p>
+</div>
+<div class="paragraph">
+<p><code>NORMAL_7TUPLE</code> is the default IS0 keyset for IPv6 and non-IP frames. IPv4
+frames use <code>NORMAL_5TUPLE_IP4</code> by default, which cannot match on the DMAC. To
+identify IPv4 streams by DMAC, select <code>NORMAL_7TUPLE</code> for IPv4 with a
+<code>tc chain</code> template. See <a href="tc/tc-is1.html" class="xref page">Classification (IS0/IS1)</a>.</p>
+</div>
+<div class="paragraph">
+<p>The differences to the LAN966x IS1 rules are:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>On LAN969x, the R-tag is matched with <code>RED_TAGGED</code> (0: no R-tag, 1: R-tag),
+in place of <code>8021CB_R_TAGGED_IS</code>. Sparx5 has no R-tag key, so a rule on
+Sparx5 cannot tell an R-tagged frame from a frame without an R-tag. Use the
+ingress port, the VLAN and the number of VLAN tags to tell the streams apart
+on Sparx5.</p>
+</li>
+<li>
+<p>The number of VLAN tags is matched with <code>8021Q_VLAN_TAGS</code> (0: untagged,
+1: one tag), in place of <code>8021Q_VLAN_TAGGED_IS</code>.</p>
+</li>
+<li>
+<p>The ISDX is set with <code>ISDX_ADD_REPLACE_SEL 1</code> and <code>ISDX_VAL</code>, in place of
+<code>ISDX_REPLACE_ENA</code> and <code>ISDX_ADD_VAL</code>.</p>
+</li>
+<li>
+<p>The VLAN is set with <code>CLS_VID_SEL 2</code> (replace) and <code>VID_VAL</code>, in place of
+<code>VID_REPLACE_ENA</code> and <code>VID_VAL</code>.</p>
+</li>
+<li>
+<p>The ingress port is matched with <code>IF_IGR_PORT_MASK</code> value 0 and a 65-bit
+mask with a bit set for every chip port except the ingress port. A port whose
+bit is cleared in the mask matches. For example,
+<code>IF_IGR_PORT_MASK 0x0 0x1fffffffffffffffe</code> matches frames from chip port 0
+only, and <code>0x0 0x1fffffffffffffffd</code> matches frames from chip port 1 only.</p>
+</li>
+</ul>
+</div>
+<div class="sect2">
+<h3 id="_isdx_allocation"><a class="anchor" href="#_isdx_allocation"></a>1.1. ISDX allocation</h3>
+<div class="paragraph">
+<p>The ISDX pool is shared with PSFP and with <code>tc</code> flower. Allocate the ISDX of a
+stream with <code>frer iflowa</code> before you use it in the IS0 rule, and free it with
+<code>frer iflowf</code> when the stream is removed:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ ISDX=$(frer iflowa)
+$ frer iflowf $ISDX</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>An ingress flow can only be configured on an ISDX that was allocated with
+<code>frer iflowa</code>. Freeing the ISDX also removes the ingress flow configuration.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_switch_s1"><a class="anchor" href="#_switch_s1"></a>1.2. Switch S1</h3>
+<div class="paragraph">
+<p>Switch S1 identifies the untagged stream from host A on eth0 (chip port 0) by
+DMAC 00:00:00:dd:dd:dd, and classifies it to VLAN 10 and to the allocated ISDX:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ ISDX=$(frer iflowa)
+$ vcap add 101 is0 10 1 VCAP_KFS_NORMAL_7TUPLE \
+    IF_IGR_PORT_MASK 0x0 0x1fffffffffffffffe \
+    RED_TAGGED 0x0 0x1 \
+    8021Q_VLAN_TAGS 0x0 0x7 \
+    L2_DMAC 00:00:00:dd:dd:dd ff:ff:ff:ff:ff:ff \
+    VCAP_AFS_CLASSIFICATION \
+    ISDX_ADD_REPLACE_SEL 0x1 ISDX_VAL $ISDX \
+    CLS_VID_SEL 0x2 VID_VAL 0xa
+$ frer iflow $ISDX --generation 1 --dev1 eth1 --dev2 eth2</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>RED_TAGGED 0x0 0x1</code> matches frames without an R-tag. Leave the line out on
+Sparx5.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_switch_s2"><a class="anchor" href="#_switch_s2"></a>1.3. Switch S2</h3>
+<div class="paragraph">
+<p>Switch S2 identifies the C-tagged stream in VLAN 10 from switch S1 on eth0
+(chip port 0) and from switch S3 on eth1 (chip port 1):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ ISDX1=$(frer iflowa)
+$ vcap add 101 is0 10 1 VCAP_KFS_NORMAL_7TUPLE \
+    IF_IGR_PORT_MASK 0x0 0x1fffffffffffffffe \
+    RED_TAGGED 0x1 0x1 \
+    8021Q_VLAN_TAGS 0x1 0x7 \
+    8021Q_VID0 0xa 0xfff \
+    L2_DMAC 00:00:00:dd:dd:dd ff:ff:ff:ff:ff:ff \
+    VCAP_AFS_CLASSIFICATION \
+    ISDX_ADD_REPLACE_SEL 0x1 ISDX_VAL $ISDX1
+$ ISDX2=$(frer iflowa)
+$ vcap add 102 is0 10 1 VCAP_KFS_NORMAL_7TUPLE \
+    IF_IGR_PORT_MASK 0x0 0x1fffffffffffffffd \
+    RED_TAGGED 0x1 0x1 \
+    8021Q_VLAN_TAGS 0x1 0x7 \
+    8021Q_VID0 0xa 0xfff \
+    L2_DMAC 00:00:00:dd:dd:dd ff:ff:ff:ff:ff:ff \
+    VCAP_AFS_CLASSIFICATION \
+    ISDX_ADD_REPLACE_SEL 0x1 ISDX_VAL $ISDX2</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>RED_TAGGED 0x1 0x1</code> matches R-tagged frames only. Leave the lines out on
+Sparx5.</p>
+</div>
+<div class="paragraph">
+<p>Then configure the compound stream, the member streams and the ingress flows as
+on LAN966x, with <code>$ISDX1</code> and <code>$ISDX2</code> in place of ISDX 1 and 2.</p>
+</div>
+<div class="paragraph">
+<p>To delete the stream identification rules:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ vcap del 101
+$ vcap del 102</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_stream_split"><a class="anchor" href="#_stream_split"></a>2. Stream Split</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>On LAN966x the split ports are added to the ports chosen by the forwarding
+decision. On Sparx5 and LAN969x the split ports <strong>replace</strong> the forwarding
+decision: a stream with <code>--dev1</code> (and <code>--dev2</code>) set leaves on those ports only.</p>
+</div>
+<div class="paragraph">
+<p>So a stream that is split, or sent to one port with <code>--dev1</code> only, does not need
+a static MAC address entry in its VLAN. A stream without split ports is
+forwarded as usual, and needs a static MAC address entry when flooding is
+disabled in the VLAN.</p>
+</div>
+<div class="paragraph">
+<p>A stream can be split to at most two ports, as on LAN966x.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_r_tag_push_and_pop"><a class="anchor" href="#_r_tag_push_and_pop"></a>3. R-tag Push and Pop</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>On Sparx5 and LAN969x the R-tag is pushed and popped by ES0 rules that the
+driver adds for the stream, one rule per split port (<code>--dev1</code>, <code>--dev2</code>):</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>--generation 1</code> pushes the R-tag on the split ports of the stream. The
+R-tag is placed after the VLAN tag.</p>
+</li>
+<li>
+<p><code>--pop 1</code> pops the R-tag on the split ports of the stream.</p>
+</li>
+<li>
+<p>A stream without split ports gets no R-tag pushed or popped, so give the
+egress port with <code>--dev1</code> also when the stream is not split, as in the
+switch S4 example on the LAN966x page.</p>
+</li>
+<li>
+<p>Generation and pop cannot be enabled on the same ingress flow.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The driver&#8217;s FRER rules take precedence over ES0 rules added with <code>tc</code> flower.
+<code>tc</code> flower ES0 rules therefore do not apply to a FRER stream on the ports
+where its R-tag is pushed or popped. The VLAN tag of the stream follows the
+bridge VLAN configuration of the egress port. For example, to send the stream
+untagged to host B on eth2 in switch S4, in place of the LAN966x ES0 rule:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ bridge vlan add dev eth2 vid 10 untagged</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_limitations"><a class="anchor" href="#_limitations"></a>4. Limitations</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Streams with two VLAN tags are not supported.</p>
+</li>
+<li>
+<p>The history length (<code>--hlen</code>) is 2 to 32. A larger history length for the
+match algorithm is reduced to 32.</p>
+</li>
+<li>
+<p>The reset time (<code>--reset_time</code>) is at most 4095 ms.</p>
+</li>
+<li>
+<p>The R-tag is parsed on all ports when the switch driver starts. 802.1BR E-tags
+cannot be used at the same time.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  This page was built using <a href="https://antora.org">Antora</a>
+</footer>
+<script id="site-script" src="../../_/js/site.js" data-ui-root-path="../../_"></script>
+<script async src="../../_/js/vendor/highlight.js"></script>
+<script src="../../_/js/vendor/lunr.js"></script>
+<script src="../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../.." data-snippet-length="100" data-stylesheet="../../_/css/search.css"></script>
+<script async src="../../search-index.js"></script>
+  </body>
+</html>

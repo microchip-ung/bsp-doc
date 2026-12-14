@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>PTP over PRP :: Microchip UNG BSP Documentation</title>
+    <meta name="generator" content="Antora 3.1.14">
+    <link rel="stylesheet" href="../../_/css/site.css">
+    <link rel="icon" href="../../_/img/favicon.ico" type="image/x-icon">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="../..">Microchip UNG BSP Documentation</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="bsp" data-version="2026.12">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="index.html">BSP Releases</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="index.html">ReadMe</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="release-notes/nav.html">Release Notes</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="introduction.html">Introduction</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="getting-started.html">Getting started</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="building/buildroot-build.html">Buildroot Build</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="building/yocto-build.html">Yocto Build</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="bootloader.html">Bootloader</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="bootloader-sparx5.html">Sparx5 boards</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="bootloader-lan969x.html">LAN969x boards</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Supported HW</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="supported-hw/lan966x.html">LAN966x</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-boot.html">Booting</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-tfa.html">SecureBoot</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-tfa_ctl.html">TFA_CTL</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-overlays.html">Overlays</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-flexcom.html">FLEXCOM</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-usart.html">USART</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-spi.html">SPI</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-i2c.html">I2C</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-qspi.html">QSPI</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-mmc.html">MMC</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-pinctrl.html">GPIO</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-mcan.html">MCAN</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-wdt.html">Watchdog Timer</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-aes-sha.html">Crypto HW Accelerators</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-otp.html">OTP Configuration from Linux userspace</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-udphs.html">UDPHS - USB Device</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="supported-hw/sparx5.html">Sparx5</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/sparx5-boot.html">Booting</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/sparx5-qusxgmii.html">QUSXGMII</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/sparx5-wdt.html">Hardware Watchdog</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="supported-hw/lan969x.html">LAN969x</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-boot.html">Booting</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-usxgmii.html">USXGMII</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-tfa.html">SecureBoot</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-verified-boot.html">Verified Boot</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-flexcom.html">FLEXCOM</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-usart.html">USART</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-spi.html">SPI</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-i2c.html">I2C</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-qspi.html">QSPI</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-mmc.html">MMC</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-pinctrl.html">GPIO</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-sgpio.html">SGPIO</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-mcan.html">MCAN</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/sparx5-wdt.html">Hardware Watchdog</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-otp.html">OTP Configuration from Linux userspace</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-usb.html">USB Host Device</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="supported-hw/lan9645x.html">LAN9645x</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan9645x-host-use.html">Using LAN9645x with a host board</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="supported-hw/peripherals_overview.html">Peripherals Overview</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="supported-hw/device_tree_link_modes.html">Device Tree Link Modes</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="supported-hw/create-secureboot.html">Creating SecureBoot Images</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="supported-hw/restore-secureboot.html">Restoring SecureBoot Images</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="supported-hw/secureboot-monitor-mode.html">SecureBoot Monitor Mode</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="supported-hw/pcie-rpi4cm.html">PCIe Endpoint with RPI CM4</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="supported-hw/lan966x-spi-host.html">LAN9662 as a SPI host</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="supported-hw/otp-fields.html">Common OTP fields</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="network_overview.html">Network</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="tools_overview.html">Tools</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="front_ports.html">Front Ports</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="tuning_performance.html">Tuning Network Performance</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="shared_buffers_lan9645x.html">Shared Buffers (LAN9645X)</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">L2 Bridge</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="bridge_configuration.html">Bridge Configuration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Frame Forwarding</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="forwarding_overview.html">Forwarding Overview</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="frame_meta_data.html">Frame Metadata</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="tc/tc-intro.html">TC Introduction</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="tc/tc-flower-vcap.html">TC and VCAP</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="vcap_tool.html">VCAP tool</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Ingress</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="basic_qos.html">Basic QoS</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="dcb_qos.html">DCB QoS Classification</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="tc/tc-is1.html">Classification (IS0/IS1)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="tc/tc-is2.html">ACL (IS2)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="policing.html">Policing</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="policing_bum_lan9645x.html">Storm Policer (LAN9645X)</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Egress</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="scheduling.html">Scheduling</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="frame_preemption.html">Frame Preemption (deprecated)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="frame_preemption_upstream.html">Frame Preemption</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="shaping.html">Shaping</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="tc/tc-es2.html">Egress ACL (ES2)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="tc/tc-etag.html">Basic VLAN tagging</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="tc/tc-es0.html">Rewriter VLAN tagging (ES0)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="psfp.html">PSFP</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="frer.html">FRER</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="frer_lan966x.html">LAN966x FRER</a>
+  </li>
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="frer_lan9645x.html">LAN9645x FRER</a>
+  </li>
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="frer_sparx5.html">Sparx5/LAN969x FRER</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="cqf.html">CQF</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="l3_unicast_routing.html">L3 Unicast Routing</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Protection switching</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="mrp.html">MRP</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="cfm.html">CFM</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="ptp.html">PTP</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="ptp_over_hsr.html">PTP over HSR</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="3">
+    <a class="nav-link" href="ptp_over_prp.html">PTP over PRP</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="redbox.html">HSR/PRP</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="xdp.html">eXpress Data Path (XDP)</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="port_security.html">802.1X Port Security</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">BSP Releases</span>
+    <span class="version">2026.12</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="index.html">BSP Releases</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="index.html">2026.12</a>
+        </li>
+        <li class="version">
+          <a href="../2026.09/index.html">2026.09</a>
+        </li>
+        <li class="version">
+          <a href="../2026.06/index.html">2026.06</a>
+        </li>
+        <li class="version">
+          <a href="../2026.03/index.html">2026.03</a>
+        </li>
+        <li class="version">
+          <a href="../2025.12/index.html">2025.12</a>
+        </li>
+        <li class="version">
+          <a href="../2025.09/index.html">2025.09</a>
+        </li>
+        <li class="version">
+          <a href="../2025.06/index.html">2025.06</a>
+        </li>
+        <li class="version">
+          <a href="../2025.06-1/index.html">2025.06-1</a>
+        </li>
+        <li class="version">
+          <a href="../2025.03/index.html">2025.03</a>
+        </li>
+        <li class="version">
+          <a href="../2024.12/index.html">2024.12</a>
+        </li>
+        <li class="version">
+          <a href="../2024.09/index.html">2024.09</a>
+        </li>
+        <li class="version">
+          <a href="../2024.06/index.html">2024.06</a>
+        </li>
+        <li class="version">
+          <a href="../2024.03/index.html">2024.03</a>
+        </li>
+        <li class="version">
+          <a href="../2024.03-1/index.html">2024.03-1</a>
+        </li>
+        <li class="version">
+          <a href="../2023.12/index.html">2023.12</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <a class="title" href="#">Older (on AWS)</a>
+      <ul class="versions">
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2023.09-1.html">2023.09-1</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2023.09.html">2023.09</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2023.06.html">2023.06</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2023.03.html">2023.03</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2022.12.html">2022.12</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2022.09.html">2022.09</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2022.06.html">2022.06</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2022.03.html">2022.03</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2021.12.html">2021.12</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2021.09.html">2021.09</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="index.html">BSP Releases</a></li>
+    <li><a href="network_overview.html">Network</a></li>
+    <li><a href="ptp.html">PTP</a></li>
+    <li><a href="ptp_over_prp.html">PTP over PRP</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">2026.12</button>
+  <div class="version-menu">
+    <a class="version is-current" href="ptp_over_prp.html">2026.12</a>
+    <a class="version is-missing" href="../2026.09/index.html">2026.09</a>
+    <a class="version is-missing" href="../2026.06/index.html">2026.06</a>
+    <a class="version is-missing" href="../2026.03/index.html">2026.03</a>
+    <a class="version is-missing" href="../2025.12/index.html">2025.12</a>
+    <a class="version is-missing" href="../2025.09/index.html">2025.09</a>
+    <a class="version is-missing" href="../2025.06/index.html">2025.06</a>
+    <a class="version is-missing" href="../2025.06-1/index.html">2025.06-1</a>
+    <a class="version is-missing" href="../2025.03/index.html">2025.03</a>
+    <a class="version is-missing" href="../2024.12/index.html">2024.12</a>
+    <a class="version is-missing" href="../2024.09/index.html">2024.09</a>
+    <a class="version is-missing" href="../2024.06/index.html">2024.06</a>
+    <a class="version is-missing" href="../2024.03/index.html">2024.03</a>
+    <a class="version is-missing" href="../2024.03-1/index.html">2024.03-1</a>
+    <a class="version is-missing" href="../2023.12/index.html">2023.12</a>
+  </div>
+</div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="3">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">PTP over PRP</h1>
+<div id="preamble">
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all" style="width: 90%;">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PTP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Precision Time Protocol (IEEE 1588)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PRP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Parallel Redundancy Protocol</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DANP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Doubly Attached Node in PRP mode</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DAC</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Doubly Attached Clock</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RCT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Redundancy Control Trailer</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">BMCA</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Best Master Clock Algorithm</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">OC</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ordinary Clock</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">BC</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Boundary Clock</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TC</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Transparent Clock</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">P2P</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Peer-to-peer delay mechanism</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">E2E</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">End-to-end delay mechanism</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SLAVE</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Active PTP slave port state</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PASSIVE_SLAVE</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Passive redundant PTP slave port state</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>This document describes support for running Precision Time Protocol (PTP)
+on a PRP node as a Doubly Attached Clock (DAC), as defined in IEC 62439-3
+Annex A.</p>
+</div>
+<div class="paragraph">
+<p>PTP over PRP is supported on LAN9645x.</p>
+</div>
+<div class="paragraph">
+<p>For the PRP setup itself, see <a href="redbox.html" class="xref page">HSR/PRP</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_overview"><a class="anchor" href="#_overview"></a>1. Overview</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A PRP node (DANP) is attached to two independent LANs, LAN_A and LAN_B. Data
+frames sent through the PRP interface are duplicated to both LANs with an
+RCT, and the receiver keeps the first copy and discards the duplicate.</p>
+</div>
+<div class="paragraph">
+<p>PTP does not use this duplication. The two LANs have different path delays,
+so a PTP message is only meaningful on the LAN it was received on. A DAC
+therefore runs one PTP port per LAN:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>ptp4l runs directly on the two PRP slave interfaces, not on the PRP
+interface</p>
+</li>
+<li>
+<p>PTP messages are sent on each LAN separately, without an RCT</p>
+</li>
+<li>
+<p>PTP messages received on a LAN are delivered to the port of that LAN</p>
+</li>
+<li>
+<p>Each port measures its own peer delay and runs its own state machine</p>
+</li>
+<li>
+<p>The BMCA runs over both ports, and only one port disciplines the clock</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The LAN9645x driver supports this as follows:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Frames sent directly on a PRP slave interface leave on that LAN only,
+without an RCT. Frames sent through the PRP interface still reach both
+LANs with an RCT.</p>
+</li>
+<li>
+<p>PTP frames received on a PRP port are not removed by the duplicate
+discard, so a PTP message that carries the same RCT on both LANs reaches
+the CPU from both ports.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_clock_selection_bmca"><a class="anchor" href="#_clock_selection_bmca"></a>2. Clock selection (BMCA)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The two PRP ports form a redundant pair. When both ports receive Announce
+messages from the same grandmaster, the BMCA selects one of them as the
+<code>SLAVE</code> port, and the other port enters the <code>PASSIVE_SLAVE</code> state.</p>
+</div>
+<div class="paragraph">
+<p>When both ports see the same grandmaster with the same number of steps, the
+port is selected as follows:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>A port that misses Sync messages loses against a port that receives them</p>
+</li>
+<li>
+<p>Otherwise the current <code>SLAVE</code> port is kept, which avoids switching between
+the LANs</p>
+</li>
+<li>
+<p>If neither port is <code>SLAVE</code>, the port identity decides</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>A port that has missed Sync is considered healthy again after it has
+received <code>redundancy_sync_recovery</code> Sync messages in a row (default 8).</p>
+</div>
+<div class="paragraph">
+<p>When the grandmaster is reached through another, non-PRP port, as in a
+Boundary Clock, both PRP ports operate as <code>MASTER</code> ports, one for each LAN.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_synchronization_behavior"><a class="anchor" href="#_synchronization_behavior"></a>3. Synchronization behavior</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The <code>SLAVE</code> port disciplines the local clock. The <code>PASSIVE_SLAVE</code> port has
+the following properties:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Does not discipline the clock</p>
+</li>
+<li>
+<p>Does not update the time properties of the clock</p>
+</li>
+<li>
+<p>Keeps measuring the peer delay of its LAN</p>
+</li>
+<li>
+<p>Supervises Announce and Sync messages of its LAN, so the loss of Sync on
+the passive LAN is detected</p>
+</li>
+<li>
+<p>Only accepts Sync and Follow_Up from the selected grandmaster</p>
+</li>
+<li>
+<p>Remains immediately available for failover</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>If the <code>SLAVE</code> port loses its link, its Announce messages time out, or it
+stops receiving Sync, the <code>PASSIVE_SLAVE</code> port takes over as <code>SLAVE</code>.</p>
+</div>
+<div class="paragraph">
+<p>Sync supervision is enabled by default on the PRP ports:
+<code>syncReceiptTimeout</code> is 3 when it is not set in the configuration.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_supported_features"><a class="anchor" href="#_supported_features"></a>4. Supported features</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The following table summarizes supported PTP features when running over PRP:</p>
+</div>
+<table class="tableblock frame-all grid-all" style="width: 75%;">
+<colgroup>
+<col style="width: 30%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 30%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Role</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Clock type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Delay mechanism</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Supported</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ordinary Clock</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1-step</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Peer-to-peer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ordinary Clock</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2-step</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Peer-to-peer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Boundary Clock</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1-step</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Peer-to-peer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Boundary Clock</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2-step</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Peer-to-peer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Transparent Clock</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Any</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Any</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">End-to-end</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_requirements_and_limitations"><a class="anchor" href="#_requirements_and_limitations"></a>5. Requirements and limitations</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>ptp4l checks the following at startup and does not start if a PRP port
+breaks one of them:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Only the peer-to-peer delay mechanism (<code>delay_mechanism P2P</code>) is
+supported</p>
+</li>
+<li>
+<p>Only the Layer 2 transport (<code>network_transport L2</code>) is supported</p>
+</li>
+<li>
+<p>Only Ordinary Clocks and Boundary Clocks are supported, not
+Transparent Clocks</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>In addition:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The PRP interface itself is not a ptp4l port. ptp4l runs on the two PRP
+slave interfaces only.</p>
+</li>
+<li>
+<p>The PRP slave interfaces have no IP address. IP traffic uses the PRP
+interface.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_configuration"><a class="anchor" href="#_configuration"></a>6. Configuration</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The examples below use a PRP interface <code>prp0</code> over the ports <code>lan2</code>
+(LAN_A) and <code>lan3</code> (LAN_B).</p>
+</div>
+<div class="paragraph">
+<p>Create the PRP interface:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ ip link add name prp0 type hsr slave1 lan2 slave2 lan3 proto 1
+$ ip link set lan2 up
+$ ip link set lan3 up
+$ ip link set prp0 up</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Each PRP slave interface is configured with <code>redundancy 2</code> (PRP). Both name
+the PRP interface with <code>redundancy_master_interface</code> and set
+<code>redundancy_slave_number</code> to 1 for LAN_A and 2 for LAN_B.</p>
+</div>
+<div class="paragraph">
+<p>ptp4l is started on the two PRP slave interfaces:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ ptp4l -f /tmp/ptp.cfg -i lan2 -i lan3 -m</code></pre>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_ordinary_clock_oc"><a class="anchor" href="#_ordinary_clock_oc"></a>6.1. Ordinary Clock (OC)</h3>
+<div class="paragraph">
+<p>Example configuration for running ptp4l as an Ordinary Clock over PRP:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-conf hljs" data-lang="conf">[global]
+delay_mechanism              P2P
+network_transport            L2
+
+[lan2]
+redundancy                   2
+redundancy_master_interface  prp0
+redundancy_slave_number      1
+
+[lan3]
+redundancy                   2
+redundancy_master_interface  prp0
+redundancy_slave_number      2</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Add <code>clientOnly 1</code> to the <code>[global]</code> section for a slave only clock, or
+<code>serverOnly 1</code> for a grandmaster only clock. Use <code>twoStepFlag 0</code> for a
+1-step clock.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_boundary_clock_bc"><a class="anchor" href="#_boundary_clock_bc"></a>6.2. Boundary Clock (BC)</h3>
+<div class="paragraph">
+<p>Example configuration for a Boundary Clock that receives time on the
+non-PRP port <code>lan0</code> and serves both PRP LANs:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-conf hljs" data-lang="conf">[global]
+delay_mechanism              P2P
+network_transport            L2
+
+[lan0]
+
+[lan2]
+redundancy                   2
+redundancy_master_interface  prp0
+redundancy_slave_number      1
+
+[lan3]
+redundancy                   2
+redundancy_master_interface  prp0
+redundancy_slave_number      2</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ ptp4l -f /tmp/ptp.cfg -i lan0 -i lan2 -i lan3 -m</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Configuration options for the PRP ports:</p>
+</div>
+<table class="tableblock frame-all grid-all" style="width: 90%;">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 14.2857%;">
+<col style="width: 57.1429%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Option</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Default</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Description</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>redundancy</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>2</code> makes the port one leg of a PRP DAC</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>redundancy_master_interface</code></p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name of the PRP interface, for example <code>prp0</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>redundancy_slave_number</code></p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1</code> for the LAN_A port, <code>2</code> for the LAN_B port</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>redundancy_sync_recovery</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">8</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Number of Syncs a port must receive in a row after a Sync timeout before it is considered healthy again</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>syncReceiptTimeout</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Number of missed Sync intervals before a Sync timeout, on PRP ports when not set</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_testing"><a class="anchor" href="#_testing"></a>7. Testing</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This section describes a test setup for validating PTP over PRP operation
+and verifying correct synchronization and failover behavior.</p>
+</div>
+<div class="sect2">
+<h3 id="_ordinary_clock_oc_testing"><a class="anchor" href="#_ordinary_clock_oc_testing"></a>7.1. Ordinary Clock (OC) testing</h3>
+<div class="paragraph">
+<p>Two PRP nodes are connected by two independent LANs. In the simplest setup
+each LAN is a direct cable between the two nodes.</p>
+</div>
+<div class="paragraph">
+<p>ASCII topology:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ascii hljs" data-lang="ascii">              LAN_A
+   +-----------------------+
+   |                       |
+   |  lan2           lan2  |
++--+--+                 +--+--+
+| DUT |                 | DUT |
+|  A  |                 |  B  |
++--+--+                 +--+--+
+   |  lan3           lan3  |
+   |                       |
+   +-----------------------+
+              LAN_B</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Configuration:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Both DUTs create <code>prp0</code> over <code>lan2</code> and <code>lan3</code> as shown in the
+Configuration section</p>
+</li>
+<li>
+<p>DUT A runs the <strong>Ordinary Clock (OC)</strong> configuration with <code>serverOnly 1</code></p>
+</li>
+<li>
+<p>DUT B runs the <strong>Ordinary Clock (OC)</strong> configuration with <code>clientOnly 1</code></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Verification:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Verify synchronization by observing <code>ptp4l</code> output on DUT B and
+confirming that <code>offsetFromMaster</code> converges toward zero and remains
+stable</p>
+</li>
+<li>
+<p>Observe the PTP port states on DUT B, in the <code>ptp4l</code> output or with
+<code>pmc -u -b 0 'GET PORT_DATA_SET'</code>:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>One PRP port should be in <code>SLAVE</code> state</p>
+</li>
+<li>
+<p>The other PRP port should be in <code>PASSIVE_SLAVE</code> state</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Unplug the cable of the <strong><code>SLAVE</code></strong> port and verify that:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>The <code>PASSIVE_SLAVE</code> port transitions to <code>SLAVE</code></p>
+</li>
+<li>
+<p>Synchronization remains stable</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Plug the cable back in and verify that the port returns to
+<code>PASSIVE_SLAVE</code></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Example <code>ptp4l</code> output on DUT B, with a failover from LAN_A to LAN_B:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">ptp4l[266.863]: red port 1 (lan2): LISTENING to UNCALIBRATED on RS_SLAVE
+ptp4l[267.241]: red port 1 (lan2): UNCALIBRATED to SLAVE on MASTER_CLOCK_SELECTED
+ptp4l[268.004]: red port 2 (lan3): LISTENING to PASSIVE_SLAVE on RS_PSLAVE
+ptp4l[292.005]: red port 1 (lan2): SLAVE to PASSIVE_SLAVE on RS_PSLAVE
+ptp4l[292.006]: red port 2 (lan3): PASSIVE_SLAVE to UNCALIBRATED on RS_SLAVE</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This validates redundancy-aware synchronization and failover between the
+two PRP LANs.</p>
+</div>
+</div>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  This page was built using <a href="https://antora.org">Antora</a>
+</footer>
+<script id="site-script" src="../../_/js/site.js" data-ui-root-path="../../_"></script>
+<script async src="../../_/js/vendor/highlight.js"></script>
+<script src="../../_/js/vendor/lunr.js"></script>
+<script src="../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../.." data-snippet-length="100" data-stylesheet="../../_/css/search.css"></script>
+<script async src="../../search-index.js"></script>
+  </body>
+</html>

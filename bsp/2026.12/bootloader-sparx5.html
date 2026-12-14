@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>U-Boot on Sparx5: adding a board :: Microchip UNG BSP Documentation</title>
+    <meta name="generator" content="Antora 3.1.14">
+    <link rel="stylesheet" href="../../_/css/site.css">
+    <link rel="icon" href="../../_/img/favicon.ico" type="image/x-icon">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="../..">Microchip UNG BSP Documentation</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="bsp" data-version="2026.12">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="index.html">BSP Releases</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="index.html">ReadMe</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="release-notes/nav.html">Release Notes</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="introduction.html">Introduction</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="getting-started.html">Getting started</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="building/buildroot-build.html">Buildroot Build</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="building/yocto-build.html">Yocto Build</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="bootloader.html">Bootloader</a>
+<ul class="nav-list">
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="bootloader-sparx5.html">Sparx5 boards</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="bootloader-lan969x.html">LAN969x boards</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Supported HW</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="supported-hw/lan966x.html">LAN966x</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-boot.html">Booting</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-tfa.html">SecureBoot</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-tfa_ctl.html">TFA_CTL</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-overlays.html">Overlays</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-flexcom.html">FLEXCOM</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-usart.html">USART</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-spi.html">SPI</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-i2c.html">I2C</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-qspi.html">QSPI</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-mmc.html">MMC</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-pinctrl.html">GPIO</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-mcan.html">MCAN</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-wdt.html">Watchdog Timer</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-aes-sha.html">Crypto HW Accelerators</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-otp.html">OTP Configuration from Linux userspace</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-udphs.html">UDPHS - USB Device</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="supported-hw/sparx5.html">Sparx5</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/sparx5-boot.html">Booting</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/sparx5-qusxgmii.html">QUSXGMII</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/sparx5-wdt.html">Hardware Watchdog</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="supported-hw/lan969x.html">LAN969x</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-boot.html">Booting</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-usxgmii.html">USXGMII</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-tfa.html">SecureBoot</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-verified-boot.html">Verified Boot</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-flexcom.html">FLEXCOM</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-usart.html">USART</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-spi.html">SPI</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-i2c.html">I2C</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-qspi.html">QSPI</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-mmc.html">MMC</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-pinctrl.html">GPIO</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-sgpio.html">SGPIO</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-mcan.html">MCAN</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/sparx5-wdt.html">Hardware Watchdog</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-otp.html">OTP Configuration from Linux userspace</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-usb.html">USB Host Device</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="supported-hw/lan9645x.html">LAN9645x</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan9645x-host-use.html">Using LAN9645x with a host board</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="supported-hw/peripherals_overview.html">Peripherals Overview</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="supported-hw/device_tree_link_modes.html">Device Tree Link Modes</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="supported-hw/create-secureboot.html">Creating SecureBoot Images</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="supported-hw/restore-secureboot.html">Restoring SecureBoot Images</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="supported-hw/secureboot-monitor-mode.html">SecureBoot Monitor Mode</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="supported-hw/pcie-rpi4cm.html">PCIe Endpoint with RPI CM4</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="supported-hw/lan966x-spi-host.html">LAN9662 as a SPI host</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="supported-hw/otp-fields.html">Common OTP fields</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="network_overview.html">Network</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="tools_overview.html">Tools</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="front_ports.html">Front Ports</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="tuning_performance.html">Tuning Network Performance</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="shared_buffers_lan9645x.html">Shared Buffers (LAN9645X)</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">L2 Bridge</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="bridge_configuration.html">Bridge Configuration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Frame Forwarding</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="forwarding_overview.html">Forwarding Overview</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="frame_meta_data.html">Frame Metadata</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="tc/tc-intro.html">TC Introduction</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="tc/tc-flower-vcap.html">TC and VCAP</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="vcap_tool.html">VCAP tool</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Ingress</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="basic_qos.html">Basic QoS</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="dcb_qos.html">DCB QoS Classification</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="tc/tc-is1.html">Classification (IS0/IS1)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="tc/tc-is2.html">ACL (IS2)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="policing.html">Policing</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="policing_bum_lan9645x.html">Storm Policer (LAN9645X)</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Egress</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="scheduling.html">Scheduling</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="frame_preemption.html">Frame Preemption (deprecated)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="frame_preemption_upstream.html">Frame Preemption</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="shaping.html">Shaping</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="tc/tc-es2.html">Egress ACL (ES2)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="tc/tc-etag.html">Basic VLAN tagging</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="tc/tc-es0.html">Rewriter VLAN tagging (ES0)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="psfp.html">PSFP</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="frer.html">FRER</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="frer_lan966x.html">LAN966x FRER</a>
+  </li>
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="frer_lan9645x.html">LAN9645x FRER</a>
+  </li>
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="frer_sparx5.html">Sparx5/LAN969x FRER</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="cqf.html">CQF</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="l3_unicast_routing.html">L3 Unicast Routing</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Protection switching</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="mrp.html">MRP</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="cfm.html">CFM</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="ptp.html">PTP</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="ptp_over_hsr.html">PTP over HSR</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="ptp_over_prp.html">PTP over PRP</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="redbox.html">HSR/PRP</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="xdp.html">eXpress Data Path (XDP)</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="port_security.html">802.1X Port Security</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">BSP Releases</span>
+    <span class="version">2026.12</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="index.html">BSP Releases</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="index.html">2026.12</a>
+        </li>
+        <li class="version">
+          <a href="../2026.09/index.html">2026.09</a>
+        </li>
+        <li class="version">
+          <a href="../2026.06/index.html">2026.06</a>
+        </li>
+        <li class="version">
+          <a href="../2026.03/index.html">2026.03</a>
+        </li>
+        <li class="version">
+          <a href="../2025.12/index.html">2025.12</a>
+        </li>
+        <li class="version">
+          <a href="../2025.09/index.html">2025.09</a>
+        </li>
+        <li class="version">
+          <a href="../2025.06/index.html">2025.06</a>
+        </li>
+        <li class="version">
+          <a href="../2025.06-1/index.html">2025.06-1</a>
+        </li>
+        <li class="version">
+          <a href="../2025.03/index.html">2025.03</a>
+        </li>
+        <li class="version">
+          <a href="../2024.12/index.html">2024.12</a>
+        </li>
+        <li class="version">
+          <a href="../2024.09/index.html">2024.09</a>
+        </li>
+        <li class="version">
+          <a href="../2024.06/index.html">2024.06</a>
+        </li>
+        <li class="version">
+          <a href="../2024.03/index.html">2024.03</a>
+        </li>
+        <li class="version">
+          <a href="../2024.03-1/index.html">2024.03-1</a>
+        </li>
+        <li class="version">
+          <a href="../2023.12/index.html">2023.12</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <a class="title" href="#">Older (on AWS)</a>
+      <ul class="versions">
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2023.09-1.html">2023.09-1</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2023.09.html">2023.09</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2023.06.html">2023.06</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2023.03.html">2023.03</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2022.12.html">2022.12</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2022.09.html">2022.09</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2022.06.html">2022.06</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2022.03.html">2022.03</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2021.12.html">2021.12</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2021.09.html">2021.09</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="index.html">BSP Releases</a></li>
+    <li><a href="bootloader.html">Bootloader</a></li>
+    <li><a href="bootloader-sparx5.html">Sparx5 boards</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">2026.12</button>
+  <div class="version-menu">
+    <a class="version is-current" href="bootloader-sparx5.html">2026.12</a>
+    <a class="version is-missing" href="../2026.09/index.html">2026.09</a>
+    <a class="version is-missing" href="../2026.06/index.html">2026.06</a>
+    <a class="version is-missing" href="../2026.03/index.html">2026.03</a>
+    <a class="version is-missing" href="../2025.12/index.html">2025.12</a>
+    <a class="version is-missing" href="../2025.09/index.html">2025.09</a>
+    <a class="version is-missing" href="../2025.06/index.html">2025.06</a>
+    <a class="version is-missing" href="../2025.06-1/index.html">2025.06-1</a>
+    <a class="version is-missing" href="../2025.03/index.html">2025.03</a>
+    <a class="version is-missing" href="../2024.12/index.html">2024.12</a>
+    <a class="version is-missing" href="../2024.09/index.html">2024.09</a>
+    <a class="version is-missing" href="../2024.06/index.html">2024.06</a>
+    <a class="version is-missing" href="../2024.03/index.html">2024.03</a>
+    <a class="version is-missing" href="../2024.03-1/index.html">2024.03-1</a>
+    <a class="version is-missing" href="../2023.12/index.html">2023.12</a>
+  </div>
+</div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="3">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">U-Boot on Sparx5: adding a board</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>U-Boot&#8217;s Sparx5 support is split in two layers, so that a board of one&#8217;s own
+can be added next to Microchip&#8217;s reference boards and built from the same
+tree, without changing or copying Microchip&#8217;s board code.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>The SoC</strong>, <code>CONFIG_ARCH_SPARX5</code>: everything every Sparx5 board needs, in
+<code>arch/arm/mach-sparx5/</code> and the Sparx5 drivers.</p>
+</li>
+<li>
+<p><strong>A board target</strong>, chosen under it in <code>arch/arm/mach-sparx5/Kconfig</code>, which
+adds the board&#8217;s own code, devicetree, environment and defconfig.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>This is how ARM SoC families are organised in U-Boot generally (Rockchip,
+AT91 and others): the family is an <code>ARCH_</code> symbol in the target choice of
+<code>arch/arm/Kconfig</code>, and its boards a second choice in the family&#8217;s machine
+directory. Two board targets are in the tree:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>CONFIG_TARGET_SPARX5</code></dt>
+<dd>
+<p>Microchip&#8217;s reference boards, the PCB134, the PCB135 and the EDS-X evaluation
+system, in <code>board/mscc/sparx5/</code>. The board is detected at boot, so the
+<code>mscc_sparx5_pcb13x_*</code> images serve all three.</p>
+</dd>
+<dt class="hdlist1"><code>CONFIG_TARGET_SPARX5_EXAMPLE</code></dt>
+<dd>
+<p>A minimal board built on the SoC alone, in <code>board/microchip/sparx5_example/</code>,
+as a template (see <a href="#example-board">The example board</a>).</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>The paths in this page are relative to the U-Boot source tree. The same
+description is in the tree itself, in <code>doc/board/microchip/sparx5_boards.rst</code>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_what_the_soc_provides"><a class="anchor" href="#_what_the_soc_provides"></a>1. What the SoC provides</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>ARCH_SPARX5</code> selects the CPU, interrupt controller, driver model and serial
+support, the <code>boot0</code> hook and the early and late architecture hooks. Its code,
+in <code>arch/arm/mach-sparx5/</code>, provides for every board:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>the memory map, MMU and cache setup, and <code>reset_cpu</code>;</p>
+</li>
+<li>
+<p><code>boot0</code>: faster SPI NOR reads, the instruction cache, the debug UART, the
+generic timer and the interrupt controller&#8217;s reset;</p>
+</li>
+<li>
+<p><code>dram_init</code>, which trains the DDR controller with the configuration in the
+devicetree&#8217;s DDR node and tests the data and address buses. With
+<code>CONFIG_SPARX5_SKIP_DRAM_INIT</code> it only reads the size, for an image entered
+into DRAM that is already trained;</p>
+</li>
+<li>
+<p><code>arch_misc_init</code>: the second CPU&#8217;s start, and the LCPLL&#8217;s fractional mode
+from the reference clock strap;</p>
+</li>
+<li>
+<p><code>arch_early_init_r</code>: the SPI boot master&#8217;s chip-select mask, once U-Boot no
+longer runs from the SPI NOR;</p>
+</li>
+<li>
+<p><code>external_cs_manage</code>: SPI chip-select ownership between the two SPI
+controllers;</p>
+</li>
+<li>
+<p><code>board_quiesce_devices</code>, which removes the switch before Linux starts;</p>
+</li>
+<li>
+<p><code>board_debug_uart_init</code>, for the console on GPIO 10 and 11. It is weak: a
+board whose console is elsewhere implements its own;</p>
+</li>
+<li>
+<p>the environment callbacks that keep <code>mmc_bak</code> and <code>nand_bak</code> in step with
+<code>mmc_cur</code> and <code>nand_cur</code>;</p>
+</li>
+<li>
+<p>the shared configuration header, <code>include/configs/sparx5.h</code>
+(<code>CONFIG_SYS_CONFIG_NAME</code> defaults to <code>sparx5</code>).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The SoC&#8217;s drivers depend on <code>ARCH_SPARX5</code>, not on a board: the clock, pin
+control, serial GPIO, SDHCI and switch drivers.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="board-provides"><a class="anchor" href="#board-provides"></a>2. What a board provides</h2>
+<div class="sectionbody">
+<div class="dlist">
+<dl>
+<dt class="hdlist1">A target symbol</dt>
+<dd>
+<p>In <code>arch/arm/mach-sparx5/Kconfig</code>, in the "Sparx5 board" <code>choice</code>, and a
+<code>source</code> line for the board&#8217;s Kconfig next to the others there:</p>
+<div class="listingblock">
+<div class="content">
+<pre>config TARGET_MYBOARD
+        bool "My Sparx5 board"</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1">A board directory, <code>board/&lt;vendor&gt;/&lt;board&gt;/</code></dt>
+<dd>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Kconfig</code>, inside <code>if TARGET_MYBOARD</code>, setting <code>SYS_BOARD</code> and <code>SYS_VENDOR</code>
+(and <code>SYS_CONFIG_NAME</code>, for a configuration header of its own);</p>
+</li>
+<li>
+<p><code>Makefile</code>;</p>
+</li>
+<li>
+<p>a C file with at least <code>board_init</code>. Optional hooks:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><code>sparx5_board_switch_init()</code>, declared in <code>&lt;asm/arch/sparx5.h&gt;</code>: setup the
+switch&#8217;s ports need when the switch starts, such as PHYs to take out of
+reset or a serial GPIO controller carrying their signals. The switch driver
+calls it once its core is up and before it configures any port. The
+default does nothing;</p>
+</li>
+<li>
+<p><code>board_late_init</code>, with <code>CONFIG_BOARD_LATE_INIT</code>;</p>
+</li>
+<li>
+<p><code>board_debug_uart_init</code>, for a console other than the SoC&#8217;s default.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>its default environment, <code>&lt;name&gt;.env</code>, built in with
+<code>CONFIG_ENV_SOURCE_FILE="&lt;name&gt;"</code>.</p>
+<div class="paragraph">
+<p>A board in a vendor directory of its own does not get <code>board/mscc/common/</code>,
+and with it <code>ft_board_setup</code>: leave <code>CONFIG_OF_BOARD_SETUP</code> off, or implement
+it.</p>
+</div>
+</li>
+</ul>
+</div>
+</dd>
+<dt class="hdlist1">A devicetree, <code>arch/arm/dts/&lt;board&gt;.dts</code></dt>
+<dd>
+<p>Including <code>mscc,sparx5.dtsi</code>, and listed in <code>arch/arm/dts/Makefile</code> under the
+board&#8217;s target symbol. It needs:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>the DDR node&#8217;s configuration (<code>&amp;ddr</code>: <code>microchip,mem-size</code>, <code>-speed</code>,
+<code>-bus-width</code>, <code>-name</code> and the register groups), which <code>dram_init</code> reads on
+every boot. The reference boards' DDR fragments (<code>mscc,sparx5_ddr3.dtsi</code>,
+<code>mscc,sparx5_pcb8415_ddr3.dtsi</code>) show the format;</p>
+</li>
+<li>
+<p><code>&amp;uart0</code> enabled, and the boot SPI NOR under <code>&amp;spi0</code>;</p>
+</li>
+<li>
+<p>for networking, <code>&amp;switch</code> with a node per port (<code>reg</code>, <code>phy-handle</code>, <code>phys</code>,
+<code>microchip,bandwidth</code>, and optionally a <code>label</code>, the port&#8217;s name in the
+<code>switch</code> command&#8217;s output, such as its front-panel name) and the PHYs on the
+<code>mdioN</code> buses they sit on. <code>mscc,sparx5_edsx.dtsi</code> describes the port
+properties. An SFP cage wired straight to the SerDes has no PHY (see
+<a href="#sfp-cages">SFP cages without a PHY</a>).</p>
+</li>
+</ul>
+</div>
+</dd>
+<dt class="hdlist1">A defconfig, <code>configs/&lt;board&gt;_defconfig</code></dt>
+<dd>
+<p>Setting <code>CONFIG_ARCH_SPARX5</code>, <code>CONFIG_TARGET_MYBOARD</code>,
+<code>CONFIG_DEFAULT_DEVICE_TREE</code>, <code>CONFIG_ENV_SOURCE_FILE</code>, <code>CONFIG_TEXT_BASE</code>
+(<code>0x00000000</code> for an image booted from the SPI NOR) and the drivers the board
+uses. Keep it minimised with <code>make savedefconfig</code>.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>With LAN8044 PHYs, <code>CONFIG_PHY_MICROCHIP_LAN80XX</code> drives them, and
+<code>CONFIG_PHY_MICROCHIP_LAN80XX_MCU_DFU</code> adds clause-73 negotiation and
+clause-72 training. <code>CONFIG_CMD_MALIBU_PROBE</code> and <code>CONFIG_CMD_MALIBU_DEBUG</code>
+add their bring-up and characterisation commands, described in the U-Boot
+tree in <code>doc/board/microchip/sparx5_lan8044.rst</code>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="example-board"><a class="anchor" href="#example-board"></a>3. The example board</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>board/microchip/sparx5_example/</code>, <code>arch/arm/dts/sparx5_example.dts</code> and
+<code>configs/mscc_sparx5_example_defconfig</code> are a complete minimal board:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>a <code>board_init</code> that does nothing, and a three-line environment;</p>
+</li>
+<li>
+<p>the console, DDR and SPI NOR with the environment;</p>
+</li>
+<li>
+<p>the switch with one port, the NPI port: chip port 64, 1G SGMII on 6G SerDes
+0 to a VSC8221 copper PHY at address 28 on <code>mdio3</code>, whose pins are muxed in
+the devicetree.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Its devicetree describes those parts of the EDS-X evaluation system (its DDR3,
+its NOR, and its copper management port), so its image runs on an EDS-X. Copy
+the four places above under a name of one&#8217;s own and change the devicetree to
+describe the board.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="sfp-cages"><a class="anchor" href="#sfp-cages"></a>4. SFP cages without a PHY</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>An SFP cage can sit straight on one of the Sparx5&#8217;s SerDes, with no PHY
+between, as the PCB135&#8217;s four SFP28 cages do on the 25G SerDes 29 to 32 (chip
+ports 60 to 63). The network can then run over the cage: the port reads its
+link from the switch&#8217;s own PCS, and its rate from the module.</p>
+</div>
+<div class="paragraph">
+<p>The port&#8217;s node has no <code>phy-handle</code>. It gives:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>phys = &lt;IF_SFI FA_SERDES_TYPE_25G n&gt;</code> (or <code>FA_SERDES_TYPE_10G</code>) for a BaseR
+port on SerDes <em>n</em>;</p>
+</li>
+<li>
+<p><code>microchip,bandwidth</code>, the highest rate the port runs and the one the
+switch&#8217;s calendar is laid out for;</p>
+</li>
+<li>
+<p>optionally <code>microchip,host-fec</code>: <code>"kr"</code> for clause 74, which is the default
+at 25G, or <code>"none"</code>, the default at 10G. On a port without a PHY it is the
+FEC on the line, which the link partner must run too;</p>
+</li>
+<li>
+<p>optionally <code>microchip,line-aneg = "off"</code>, to keep a 1G port from negotiating
+(see below);</p>
+</li>
+<li>
+<p><code>sfp</code>, a phandle to an <code>sff,sfp</code> node, as Linux describes a cage, with any
+of:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><code>tx-disable-gpios</code>: the module&#8217;s transmitter disable, held asserted until
+the network start brings the port up;</p>
+</li>
+<li>
+<p><code>mod-def0-gpios</code>: the module&#8217;s presence;</p>
+</li>
+<li>
+<p><code>i2c-bus</code>: the I2C bus to the module&#8217;s ID EEPROM.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>From <code>mscc,sparx5_pcb135.dtsi</code>, where the cage signals are on the third serial
+GPIO controller, three bits per port, and each cage has a channel of an I2C
+mux:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>sfp_eth60: sfp-eth60 {
+        compatible = "sff,sfp";
+        i2c-bus = &lt;&amp;i2c_sfp1&gt;;
+        tx-disable-gpios = &lt;&amp;sgpio2 28 GPIO_ACTIVE_LOW&gt;;
+        mod-def0-gpios = &lt;&amp;sgpio2 60 GPIO_ACTIVE_LOW&gt;;
+};
+
+port60: port@60 {
+        reg = &lt;60&gt;;
+        label = "SFP0";
+        microchip,bandwidth = &lt;25000&gt;;
+        phys = &lt;IF_SFI FA_SERDES_TYPE_25G 29&gt;;
+        sfp = &lt;&amp;sfp_eth60&gt;;
+};</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A serial GPIO pin is <em>bit</em> × 32 + <em>port</em>, so bit 1 of port 28 is pin 60. The
+cages' I2C mux there is <code>i2c-mux-pinctrl</code>: the controller&#8217;s clock goes out on
+one pin per cage, the pin&#8217;s <code>twi_scl_m</code> function with <code>output-high</code> selecting
+its cage.</p>
+</div>
+<div class="paragraph">
+<p>The drivers are <code>CONFIG_MSCC_SGPIO</code> for the serial GPIO controller, and
+<code>CONFIG_DM_I2C</code>, <code>CONFIG_SYS_I2C_DW</code>, <code>CONFIG_I2C_MUX</code> and
+<code>CONFIG_I2C_MUX_PINCTRL</code> (or <code>CONFIG_I2C_MUX_GPIO</code> for a GPIO mux) for the
+module&#8217;s EEPROM.</p>
+</div>
+<div class="paragraph">
+<p>At the first network start, each such port with a module:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>runs at the module&#8217;s rate where that is below <code>microchip,bandwidth</code>, from
+the nominal rate in its ID EEPROM: a 1G module in a 25G cage runs at 1G;</p>
+</li>
+<li>
+<p>at 10G and 25G, takes the SerDes preset for the module: SR for an optical
+module, DAC for a direct-attach cable.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Then every port without a PHY has its module&#8217;s transmitter turned on and is
+configured, and all are given one shared wait for their links, which ends as
+soon as all are up. The rate and preset are read once per boot; <code>sparx5_rate</code>
+and <code>sparx5_fec</code> change them by hand until reboot.</p>
+</div>
+<div class="paragraph">
+<p>A gigabit port, a BaseR port run at 1G included, runs 1000BASE-X. It
+negotiates with clause 37, advertising full duplex, as a partner switch port
+normally expects, unless <code>microchip,line-aneg = "off"</code> (or
+<code>sparx5_aneg &lt;port&gt; line-off</code>) keeps it forced, or its module is 1000BASE-T
+copper, whose host side varies from module to module and which stays forced.
+A partner must do the same: one negotiating end and one forced end do not
+link. The port is up when the gigabit PCS is in sync and has the link, and,
+when it negotiates, negotiation has completed without a remote fault from the
+partner. A 10G or 25G port is up when its transmit monitor sees only idles.</p>
+</div>
+<div class="paragraph">
+<p><code>i2c reset</code>, on the controller&#8217;s bus (<code>i2c dev 0</code>), clocks free a device that
+holds the I2C data line low, from the <code>gpio</code> pin state and <code>gpios</code> the
+controller&#8217;s node gives for that.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_building_each_board_from_one_tree"><a class="anchor" href="#_building_each_board_from_one_tree"></a>5. Building each board from one tree</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>In the BSP, U-Boot is built by the <code>arm64_bootloaders</code> target (see
+<a href="bootloader.html" class="xref page">Bootloader</a>). Outside it, every board has its own
+defconfig, so each image is one out-of-tree build in the U-Boot tree:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>export ARCH=arm CROSS_COMPILE=aarch64-linux-
+for b in mscc_sparx5_pcb13x_emmc mscc_sparx5_example; do
+        make O=build/$b ${b}_defconfig
+        make O=build/$b -j$(nproc)
+done</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Each <code>build/&lt;board&gt;/u-boot.bin</code> is then the image to write to the board&#8217;s SPI
+NOR, at offset 0.</p>
+</div>
+<div class="paragraph">
+<p>For an image to load into DRAM that is already trained, over JTAG, build the
+board&#8217;s defconfig with a DRAM load address, without DDR training and without
+the environment in flash:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>make O=build/myboard_ram myboard_defconfig
+scripts/config --file build/myboard_ram/.config \
+        --set-val TEXT_BASE 0x742000000 \
+        --enable SPARX5_SKIP_DRAM_INIT \
+        --disable ENV_IS_IN_SPI_FLASH
+make O=build/myboard_ram olddefconfig
+make O=build/myboard_ram -j$(nproc)</pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>mscc_sparx5_pcb13x_ram_defconfig</code> is the reference boards' version of that
+image.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="switch-command"><a class="anchor" href="#switch-command"></a>6. The switch command</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>switch</code> shows the switch&#8217;s ports, for bringing a board up and checking it
+afterwards. It needs no options in the defconfig: it is built with the switch
+driver.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>switch [ports] [-d] [&lt;ports&gt;]     each port's state (the default)
+switch map [&lt;ports&gt;]              how each port is wired
+switch sfp [&lt;ports&gt;]              each SFP cage and its module</pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>&lt;ports&gt;</code> is a chip port, a range or a list, as in <code>59</code>, <code>56-59</code> or
+<code>56,58,60-63</code>; without it every port in the devicetree is shown. Options start
+with <code>-</code> and may come before or after the port list.</p>
+</div>
+<div class="sect2">
+<h3 id="_port_labels"><a class="anchor" href="#_port_labels"></a>6.1. Port labels</h3>
+<div class="paragraph">
+<p>Each port is named by its devicetree node&#8217;s <code>label</code> property, typically the
+name on the front panel:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>port59: port@59 {
+        reg = &lt;59&gt;;
+        label = "S1-SFP0";
+        ...
+};</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A port without a <code>label</code> has none in the <code>switch</code> output, and is shown as
+<code>Port N</code> in the port lines the network start prints. The label names the port
+and nothing else: the driver does not look at it otherwise.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_switch_ports"><a class="anchor" href="#_switch_ports"></a>6.2. switch ports</h3>
+<div class="paragraph">
+<p>One line per port, the same line the network start prints for it, under its
+label and chip port:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>=&gt; switch 59,60,64
+Label    Port  Link  Rate Intf   FEC         Host        Line        Media       PHY
+S1-SFP0    59  Up    25G SFI    rs/cl74     host:fixed  line:an     25g-dac2m   LAN8044 @24
+S2-SFP3    60  Down  25G SFI    rs/-        host:fixed              25g-dac1m   LAN8044 @31
+                PHY: host link down
+NPI        64  Up     1G SGMII                                                  Vitesse VSC8221 @28</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>On the PCB135, whose cages have no PHY (see <a href="#sfp-cages">SFP cages without a PHY</a>), with a DAC in
+SFP0, 1G modules in SFP1 and SFP2, and SFP3 empty:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>=&gt; switch 60-63
+Label    Port  Link  Rate Intf   FEC         Host        Line        Media       PHY
+SFP0       60  Up    25G SFI    cl74                                dac         SFP
+SFP1       61  Up     1G SFI                                                    SFP
+SFP2       62  Up     1G SFI                                                    SFP
+SFP3       63  Down  25G SFI    cl74                                            SFP (empty)</pre>
+</div>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Column</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Label</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The port&#8217;s <code>label</code> property.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Port</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The chip port.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Link</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The link as it is when the command runs: a LAN8044&#8217;s line side as
+the PHY reports it, another PHY&#8217;s link bit, and for a port without a PHY what
+the switch end reads.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Rate</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The rate the port runs.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Intf</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Its interface to the PHY, or to the module for a cage without one:
+<code>SGMII</code>, <code>SFI</code> (BaseR) and so on.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FEC</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">For a LAN8044, the FEC each side runs, line then host, as read back
+from the PHY: <code>rs</code> RS-FEC, <code>cl74</code> clause 74, <code>-</code> none. For a cage without a
+PHY, the one FEC it runs on its line, at 10G and 25G.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Host</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">For a LAN8044, how its host link came up: <code>host:fixed</code> forced,
+<code>host:an</code> negotiated, <code>host:an+tr</code> negotiated and trained, <code>host:fixed!</code>
+forced after a negotiation that did not complete.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Line</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The same for its line side, where the cage holds a DAC; blank where
+the line cannot negotiate. For a cage without a PHY at 1G, <code>line:an</code> when it
+negotiates clause 37, <code>line:fixed</code> when it does not.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Media</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">For a LAN8044, the line equaliser preset; a <code>*</code> marks one set in
+the devicetree rather than taken from the module. For a cage without a PHY,
+at 10G and 25G, the SerDes preset taken from the module: <code>sr</code> or <code>dac</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PHY</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The PHY and its address on its MIIM bus; <code>, 1000BASE-T</code> follows for
+a copper SFP. For a cage without a PHY that can tell whether it holds a
+module, <code>SFP</code>, or <code>SFP (empty)</code>.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Before the first network start the ports are not configured yet, and each line
+reads <code>not started</code>.</p>
+</div>
+<div class="paragraph">
+<p>For a LAN8044 port, a second line, <code>PHY: &#8230;&#8203;</code>, follows when the PHY reports
+something the first line does not show:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>host link down</code>: the PHY does not see the switch on the host link;</p>
+</li>
+<li>
+<p><code>line high BER</code>: the line is locked, but at a high bit error rate;</p>
+</li>
+<li>
+<p><code>PHY runs &lt;rate&gt;</code>: the PHY runs another rate than the port;</p>
+</li>
+<li>
+<p><code>PCS not enabled</code> or <code>state not readable</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>A port whose PHY reports nothing out of the ordinary gets no second line.</p>
+</div>
+<div class="paragraph">
+<p><strong>-d</strong> (detailed) gives every port the second line, whatever its state, with the
+details of its physical connection as its PHY reports them:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>=&gt; switch -d 59,64
+Label    Port  Link  Rate Intf   FEC         Host        Line        Media       PHY
+S1-SFP0    59  Up    25G SFI    rs/cl74     host:fixed  line:an     25g-dac2m   LAN8044 @24
+                PHY: 25G aneg 25G, line up, host up, fec rs/cl74
+NPI        64  Up     1G SGMII                                                  Vitesse VSC8221 @28
+                PHY: link up, autoneg complete</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>For a LAN8044, that is the rate its PCS runs, whether its line negotiates and
+what it resolved to (<code>forced</code>, <code>aneg &lt;rate&gt;</code>, or <code>aneg ..</code> while unresolved),
+each side&#8217;s link (<code>up/HIBER</code> for a line locked at a high bit error rate) and
+each side&#8217;s FEC. For a clause-22 PHY it is the link and negotiation state in
+its status register; a port without a PHY reads <code>PHY: none</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_switch_map"><a class="anchor" href="#_switch_map"></a>6.3. switch map</h3>
+<div class="paragraph">
+<p>How each port is wired, from the devicetree, valid straight after boot:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>=&gt; switch map 59,64
+Label    Port  Device    SerDes   Intf    Max  PHY                        Negotiation
+S1-SFP0    59  DEV25G_3  25G #28  SFI     25G  miim-bus1 @24 LAN8044      host:off line:on
+NPI        64  DEV2G5_64 6G #0    SGMII    1G  miim-bus2 @28 Vitesse VSC8221
+CPU port 65</pre>
+</div>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Column</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Device</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The port&#8217;s switch device for its interface: <code>DEV10G_N</code> or
+<code>DEV25G_N</code> for a BaseR port, which runs on its <code>DEV2G5</code> instead while at 1G,
+and <code>DEV2G5_N</code> for any other.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SerDes</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The SerDes type and number from the port&#8217;s <code>phys</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Intf</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Its interface to the PHY.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Max</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The highest rate, <code>microchip,bandwidth</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PHY</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The MIIM bus and address of the port&#8217;s PHY, as <code>mdio</code> takes them,
+and the PHY.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Negotiation</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">For a LAN8044, whether its host and line links are to
+negotiate (<code>microchip,host-aneg</code>, <code>microchip,line-aneg</code>); for a cage without a
+PHY, whether it negotiates at 1G (<code>microchip,line-aneg</code>).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_switch_sfp"><a class="anchor" href="#_switch_sfp"></a>6.4. switch sfp</h3>
+<div class="paragraph">
+<p>Each SFP cage, a LAN8044&#8217;s or one on the SerDes without a PHY (see
+<a href="#sfp-cages">SFP cages without a PHY</a>): its signals, then what the module&#8217;s ID EEPROM says it is.
+Without <code>&lt;ports&gt;</code> every port with a cage is shown; a port asked for by number
+that has none reads <code>no SFP cage</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>=&gt; switch sfp 59,60
+Label    Port  Cage
+S1-SFP0    59  module present, transmitter on, tx_fault 0, rx_los 0
+  id 0x03  connector 0x21  rate 25500 Mb/s  copper length 2 m
+  compliance 00 00 00 00 00 04 00 00  ext 0x0d
+  module   direct-attach cable, runs 25G
+  vendor   "FS"
+  part     "S28-PC02"
+  rev      "A"
+  serial   "F2032660188-1"
+S2-SFP3    60  cage empty, transmitter on, tx_fault 1, rx_los 1</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A LAN8044&#8217;s cage is read through the PHY, its presence, transmitter disable,
+transmitter fault and loss-of-signal pins and its module over the PHY&#8217;s I2C
+bridge, as <code>malibu_sfp</code> reads it. A cage on the SerDes shows the signals its
+<code>sff,sfp</code> node gives, presence and the transmitter, and reads its module over
+its <code>i2c-bus</code>.</p>
+</div>
+<div class="paragraph">
+<p>The module lines are its SFF-8472 code bytes and names, and on the <code>module</code>
+line what it is, with the rate the port would run it at: a direct-attach cable
+or an optical module at 10G and 25G, or the 1000BASE kind of a 1G module.</p>
+</div>
+</div>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  This page was built using <a href="https://antora.org">Antora</a>
+</footer>
+<script id="site-script" src="../../_/js/site.js" data-ui-root-path="../../_"></script>
+<script async src="../../_/js/vendor/highlight.js"></script>
+<script src="../../_/js/vendor/lunr.js"></script>
+<script src="../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../.." data-snippet-length="100" data-stylesheet="../../_/css/search.css"></script>
+<script async src="../../search-index.js"></script>
+  </body>
+</html>

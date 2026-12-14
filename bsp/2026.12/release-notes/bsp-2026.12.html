@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>BSP-2026.12 :: Microchip UNG BSP Documentation</title>
+    <meta name="generator" content="Antora 3.1.14">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="icon" href="../../../_/img/favicon.ico" type="image/x-icon">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="../../..">Microchip UNG BSP Documentation</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="bsp" data-version="2026.12">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="../index.html">BSP Releases</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">ReadMe</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="nav.html">Release Notes</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../introduction.html">Introduction</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../getting-started.html">Getting started</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../building/buildroot-build.html">Buildroot Build</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../building/yocto-build.html">Yocto Build</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../bootloader.html">Bootloader</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../bootloader-sparx5.html">Sparx5 boards</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../bootloader-lan969x.html">LAN969x boards</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Supported HW</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../supported-hw/lan966x.html">LAN966x</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/lan966x-boot.html">Booting</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/lan966x-tfa.html">SecureBoot</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/lan966x-tfa_ctl.html">TFA_CTL</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/lan966x-overlays.html">Overlays</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/lan966x-flexcom.html">FLEXCOM</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/lan966x-usart.html">USART</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/lan966x-spi.html">SPI</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/lan966x-i2c.html">I2C</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/lan966x-qspi.html">QSPI</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/lan966x-mmc.html">MMC</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/lan966x-pinctrl.html">GPIO</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/lan966x-mcan.html">MCAN</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/lan966x-wdt.html">Watchdog Timer</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/lan966x-aes-sha.html">Crypto HW Accelerators</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/lan966x-otp.html">OTP Configuration from Linux userspace</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/lan966x-udphs.html">UDPHS - USB Device</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../supported-hw/sparx5.html">Sparx5</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/sparx5-boot.html">Booting</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/sparx5-qusxgmii.html">QUSXGMII</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/sparx5-wdt.html">Hardware Watchdog</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../supported-hw/lan969x.html">LAN969x</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/lan969x-boot.html">Booting</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/lan969x-usxgmii.html">USXGMII</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/lan969x-tfa.html">SecureBoot</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/lan969x-verified-boot.html">Verified Boot</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/lan969x-flexcom.html">FLEXCOM</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/lan969x-usart.html">USART</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/lan969x-spi.html">SPI</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/lan969x-i2c.html">I2C</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/lan969x-qspi.html">QSPI</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/lan969x-mmc.html">MMC</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/lan969x-pinctrl.html">GPIO</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/lan969x-sgpio.html">SGPIO</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/lan969x-mcan.html">MCAN</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/sparx5-wdt.html">Hardware Watchdog</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/lan969x-otp.html">OTP Configuration from Linux userspace</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/lan969x-usb.html">USB Host Device</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../supported-hw/lan9645x.html">LAN9645x</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../supported-hw/lan9645x-host-use.html">Using LAN9645x with a host board</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../supported-hw/peripherals_overview.html">Peripherals Overview</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../supported-hw/device_tree_link_modes.html">Device Tree Link Modes</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../supported-hw/create-secureboot.html">Creating SecureBoot Images</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../supported-hw/restore-secureboot.html">Restoring SecureBoot Images</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../supported-hw/secureboot-monitor-mode.html">SecureBoot Monitor Mode</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../supported-hw/pcie-rpi4cm.html">PCIe Endpoint with RPI CM4</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../supported-hw/lan966x-spi-host.html">LAN9662 as a SPI host</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../supported-hw/otp-fields.html">Common OTP fields</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../network_overview.html">Network</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tools_overview.html">Tools</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../front_ports.html">Front Ports</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tuning_performance.html">Tuning Network Performance</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../shared_buffers_lan9645x.html">Shared Buffers (LAN9645X)</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">L2 Bridge</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../bridge_configuration.html">Bridge Configuration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Frame Forwarding</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../forwarding_overview.html">Forwarding Overview</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../frame_meta_data.html">Frame Metadata</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../tc/tc-intro.html">TC Introduction</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../tc/tc-flower-vcap.html">TC and VCAP</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../vcap_tool.html">VCAP tool</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Ingress</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../basic_qos.html">Basic QoS</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../dcb_qos.html">DCB QoS Classification</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../tc/tc-is1.html">Classification (IS0/IS1)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../tc/tc-is2.html">ACL (IS2)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../policing.html">Policing</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="../policing_bum_lan9645x.html">Storm Policer (LAN9645X)</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Egress</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../scheduling.html">Scheduling</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../frame_preemption.html">Frame Preemption (deprecated)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../frame_preemption_upstream.html">Frame Preemption</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../shaping.html">Shaping</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../tc/tc-es2.html">Egress ACL (ES2)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../tc/tc-etag.html">Basic VLAN tagging</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../tc/tc-es0.html">Rewriter VLAN tagging (ES0)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../psfp.html">PSFP</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../frer.html">FRER</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="../frer_lan966x.html">LAN966x FRER</a>
+  </li>
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="../frer_lan9645x.html">LAN9645x FRER</a>
+  </li>
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="../frer_sparx5.html">Sparx5/LAN969x FRER</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../cqf.html">CQF</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../l3_unicast_routing.html">L3 Unicast Routing</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Protection switching</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../mrp.html">MRP</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../cfm.html">CFM</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../ptp.html">PTP</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ptp_over_hsr.html">PTP over HSR</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ptp_over_prp.html">PTP over PRP</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../redbox.html">HSR/PRP</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../xdp.html">eXpress Data Path (XDP)</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../port_security.html">802.1X Port Security</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">BSP Releases</span>
+    <span class="version">2026.12</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../index.html">BSP Releases</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">2026.12</a>
+        </li>
+        <li class="version">
+          <a href="../../2026.09/index.html">2026.09</a>
+        </li>
+        <li class="version">
+          <a href="../../2026.06/index.html">2026.06</a>
+        </li>
+        <li class="version">
+          <a href="../../2026.03/index.html">2026.03</a>
+        </li>
+        <li class="version">
+          <a href="../../2025.12/index.html">2025.12</a>
+        </li>
+        <li class="version">
+          <a href="../../2025.09/index.html">2025.09</a>
+        </li>
+        <li class="version">
+          <a href="../../2025.06/index.html">2025.06</a>
+        </li>
+        <li class="version">
+          <a href="../../2025.06-1/index.html">2025.06-1</a>
+        </li>
+        <li class="version">
+          <a href="../../2025.03/index.html">2025.03</a>
+        </li>
+        <li class="version">
+          <a href="../../2024.12/index.html">2024.12</a>
+        </li>
+        <li class="version">
+          <a href="../../2024.09/index.html">2024.09</a>
+        </li>
+        <li class="version">
+          <a href="../../2024.06/index.html">2024.06</a>
+        </li>
+        <li class="version">
+          <a href="../../2024.03/index.html">2024.03</a>
+        </li>
+        <li class="version">
+          <a href="../../2024.03-1/index.html">2024.03-1</a>
+        </li>
+        <li class="version">
+          <a href="../../2023.12/index.html">2023.12</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <a class="title" href="#">Older (on AWS)</a>
+      <ul class="versions">
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2023.09-1.html">2023.09-1</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2023.09.html">2023.09</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2023.06.html">2023.06</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2023.03.html">2023.03</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2022.12.html">2022.12</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2022.09.html">2022.09</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2022.06.html">2022.06</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2022.03.html">2022.03</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2021.12.html">2021.12</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2021.09.html">2021.09</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">BSP Releases</a></li>
+    <li><a href="bsp-2026.12.html">BSP-2026.12</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">2026.12</button>
+  <div class="version-menu">
+    <a class="version is-current" href="bsp-2026.12.html">2026.12</a>
+    <a class="version is-missing" href="../../2026.09/index.html">2026.09</a>
+    <a class="version is-missing" href="../../2026.06/index.html">2026.06</a>
+    <a class="version is-missing" href="../../2026.03/index.html">2026.03</a>
+    <a class="version is-missing" href="../../2025.12/index.html">2025.12</a>
+    <a class="version is-missing" href="../../2025.09/index.html">2025.09</a>
+    <a class="version is-missing" href="../../2025.06/index.html">2025.06</a>
+    <a class="version is-missing" href="../../2025.06-1/index.html">2025.06-1</a>
+    <a class="version is-missing" href="../../2025.03/index.html">2025.03</a>
+    <a class="version is-missing" href="../../2024.12/index.html">2024.12</a>
+    <a class="version is-missing" href="../../2024.09/index.html">2024.09</a>
+    <a class="version is-missing" href="../../2024.06/index.html">2024.06</a>
+    <a class="version is-missing" href="../../2024.03/index.html">2024.03</a>
+    <a class="version is-missing" href="../../2024.03-1/index.html">2024.03-1</a>
+    <a class="version is-missing" href="../../2023.12/index.html">2023.12</a>
+  </div>
+</div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="3">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">BSP-2026.12</h1>
+<div id="preamble">
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Version</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">BSP-2026.12</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Previous Version</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">BSP-2026.09</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Date</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-12-14</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Description</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Roadmap Release</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_version_of_major_components"><a class="anchor" href="#_version_of_major_components"></a>Version of major components</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Component</th>
+<th class="tableblock halign-left valign-top">Host</th>
+<th class="tableblock halign-left valign-top">Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Linux kernel</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">All</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">6.18.51</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GCC</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">All</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">13.4.0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Buildroot</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">All</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026.02.3</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">openembedded-core</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">All</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">yocto-6.0.3 (wrynose)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">bitbake</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">All</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">yocto-6.0.3 (wrynose)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">meta-openembedded</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">All</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">wrynose</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">meta-mchp</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">All</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">wrynose</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="6"><p class="tableblock">U-Boot</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sparx5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2024.04</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LAN969x</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2024.04</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LAN966x</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2024.04</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RPi4CM</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2021.04</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MIPSEL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2019.10</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LS1046</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2016.09</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_availability"><a class="anchor" href="#_availability"></a>Availability</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The Linux Kernel is available as a GitHub repository.  You can find it here:</p>
+</div>
+<div class="paragraph">
+<p><a href="https://github.com/microchip-ung/linux">GitHub Linux</a></p>
+</div>
+<div class="paragraph">
+<p>The Linux LTS is made available as branch: bsp-6.18-2026
+The minor update available with this BSP release will be added with a tag:
+bsp-6.18-2026.12</p>
+</div>
+<div class="paragraph">
+<p>The BSP binaries and source code packages can be downloaded via these links:</p>
+</div>
+<div class="paragraph">
+<p>Browse Buildroot builds:
+<a href="http://mscc-ent-open-source.s3-website-eu-west-1.amazonaws.com/?prefix=public_root/bsp/" class="bare">http://mscc-ent-open-source.s3-website-eu-west-1.amazonaws.com/?prefix=public_root/bsp/</a></p>
+</div>
+<div class="paragraph">
+<p>Browse Yocto builds:
+<a href="http://mscc-ent-open-source.s3-website-eu-west-1.amazonaws.com/?prefix=public_root/bsp/yocto/" class="bare">http://mscc-ent-open-source.s3-website-eu-west-1.amazonaws.com/?prefix=public_root/bsp/yocto/</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_build_systems"><a class="anchor" href="#_build_systems"></a>Build Systems</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Starting from BSP-2026.03, the BSP have had support for two build systems:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Buildroot BSP</strong> - The traditional Buildroot-based build system. Builds both
+Standalone and XStaX artifacts.</p>
+</li>
+<li>
+<p><strong>Yocto BSP</strong> - The new Yocto Project-based build system. Currently builds
+Standalone artifacts only.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Both build systems will be maintained and supported into 2027, to allow users
+time to migrate to the Yocto-based workflow.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<strong>Buildroot Standalone builds will be discontinued during 2027.</strong><br>
+<br>
+Users are encouraged to migrate to the Yocto BSP for Standalone builds.<br>
+XStaX builds will continue to use the Buildroot BSP.<br>
+<br>
+The 2027.03 release will be the last release that also support Buildroot
+Standalone builds.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>For detailed information on using each build system, see:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../building/buildroot-build.html" class="xref page">Building Buildroot BSP from Source</a></p>
+</li>
+<li>
+<p><a href="../building/yocto-build.html" class="xref page">Building Yocto BSP from Source</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_new_features_and_bug_fixes"><a class="anchor" href="#_new_features_and_bug_fixes"></a>New Features and bug fixes</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_buildroot"><a class="anchor" href="#_buildroot"></a>Buildroot</h3>
+<div class="sect3">
+<h4 id="_features"><a class="anchor" href="#_features"></a>Features</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Common for XStaX and Standalone:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Bumped the VEX version, now using OpenVEX v0.2.0 format</p>
+</li>
+<li>
+<p>mscc-atf: added artifacts to the dl folder for offline building</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Standalone:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>standalone: remove archived packages: testptp, tiny-lldpd, spi-reg-access</p>
+</li>
+<li>
+<p>standalone: remove unused tools: cryptsetup, python3, stress-ng</p>
+</li>
+<li>
+<p>pipeline.rb: add support for providing a default VEX file</p>
+</li>
+<li>
+<p>standalone: remove hiawatha webserver as it is unused</p>
+</li>
+<li>
+<p>dts-overlays: use github microchip-ung/dts-overlays</p>
+</li>
+<li>
+<p>sbom: add support for cross-referencing CPEs</p>
+</li>
+<li>
+<p>mscc-otp: use the GitHub hosted version of the tool</p>
+</li>
+<li>
+<p>standalone: remove non-public packages: ef-loop, pmac, gpio-ctrl</p>
+</li>
+<li>
+<p>standalone: remove unused libraries: libnet, libcur, libssh2, json-c</p>
+</li>
+<li>
+<p>standalone: remove unused tool: vim</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>XStaX:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>libnetconf2: xStaX authentication and multichannel SSH fixes</p>
+</li>
+<li>
+<p>sysrepo: NACM groups and write check for xStaX</p>
+</li>
+<li>
+<p>Added c-ares 1.34.9 and json-c 0.19 to xstax</p>
+</li>
+<li>
+<p>netopeer2: xStaX authentication, privilege levels, save and kill-session</p>
+</li>
+<li>
+<p>xstax: enable the NETCONF stack</p>
+</li>
+<li>
+<p>Added libunwind package to xstax</p>
+</li>
+<li>
+<p>Update hiawatha to version 12.4</p>
+</li>
+<li>
+<p>sysrepo: netconf-config-change changed-by server</p>
+</li>
+<li>
+<p>Added libyang 6.4.13 and pcre2 10.49 to xstax</p>
+</li>
+<li>
+<p>hiawatha: add TLSciphers and multiple TLScertFile per binding</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_yocto"><a class="anchor" href="#_yocto"></a>Yocto</h3>
+<div class="sect3">
+<h4 id="_features_2"><a class="anchor" href="#_features_2"></a>Features</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Jenkins: add support for providing a default VEX file</p>
+</li>
+<li>
+<p>srcrev-update: use public github for qos-utils and ptp4l</p>
+</li>
+<li>
+<p>Use main branch from qos-utils project</p>
+</li>
+<li>
+<p>Replace dt-overlay-mchp with dts-overlays for sama7d65 builds</p>
+</li>
+<li>
+<p>otp: fetch from public github microchip-ung/otp-tool</p>
+</li>
+<li>
+<p>dts-overlays: build with cmake and remove dts-generate</p>
+</li>
+<li>
+<p>ncs-serial-console: skip the resize probe after a serial login</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_linux_kernel"><a class="anchor" href="#_linux_kernel"></a>Linux Kernel</h3>
+<div class="sect3">
+<h4 id="_features_3"><a class="anchor" href="#_features_3"></a>Features</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Standalone:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Sparx5: FRER (802.1CB) support with a netlink configuration interface</p>
+</li>
+<li>
+<p>Sparx5 and LAN969x: TAS follows the preemptible traffic classes, drives MAC hold from the taprio schedule and supports taprio queueMaxSDU</p>
+</li>
+<li>
+<p>Sparx5: super VCAP cores are allocated dynamically and the geometry is read from hardware</p>
+</li>
+<li>
+<p>LAN966x, LAN9645x and Sparx5: shared mchp_qos_nl netlink family for QoS, frame preemption and FRER, with named platforms for multiple instances</p>
+</li>
+<li>
+<p>LAN966x: FDMA scatter-gather TX, multi-block RX and ethtool -G rx-buf-len</p>
+</li>
+<li>
+<p>LAN9645x: devlink shared buffers for the queue system watermarks</p>
+</li>
+<li>
+<p>LAN9645x PHY: cable test support</p>
+</li>
+<li>
+<p>LAN966x and LAN9645x: raw MAC table access over debugfs</p>
+</li>
+<li>
+<p>LAN9645x: unused CuPHYs are held in coma mode</p>
+</li>
+<li>
+<p>LAN8814 PHY: support for the low power variant</p>
+</li>
+<li>
+<p>LAN9645x: counter handling rework (eMAC/pMAC counters per source, shorter polling intervals)</p>
+</li>
+<li>
+<p>Atmel SPI: short PIO transfers are polled, which speeds up register access to SPI attached switches</p>
+</li>
+<li>
+<p>Device trees: LAN966x MESA PCB8385, dual LAN9645x EVB rev C, Cortex-A7 PMU, LAN9645x GPIO interrupt and FLEXCOM chip select</p>
+</li>
+<li>
+<p>Kernel configs: disable the unused UACCESS_WITH_MEMCPY option, which reduces the CVE count</p>
+</li>
+<li>
+<p>LAN9645x: the bridge is accepted as FRER member stream port</p>
+</li>
+<li>
+<p>LAN9645x: HSR frames are directed without shadow ports</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_bug_fixes"><a class="anchor" href="#_bug_fixes"></a>Bug fixes</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Standalone:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Sparx5 and LAN966x: bond offload and bridge handling when a port joins or leaves a bridged LAG (flags, VLAN filtering, multicast snooping, MDB cleanup)</p>
+</li>
+<li>
+<p>LAN9645x: VCAP and tc flower offload corrections (IS1/IS2 keysets, gates, police, VLAN push, OAM)</p>
+</li>
+<li>
+<p>LAN9645x: TAS list, TX timestamp request and teardown handling</p>
+</li>
+<li>
+<p>LAN9645x: PRP/HSR frame handling (RCT, PTP duplicate discard, LanId) and the FRER watchdog</p>
+</li>
+<li>
+<p>LAN9645x: MAC reset on link down and CPU queue redirect on link up, which stops stuck queues and pause storms</p>
+</li>
+<li>
+<p>Sparx5, LAN969x and LAN966x: pause and ATOP watermarks scale with the MTU, which stops a pause frame for every received jumbo frame</p>
+</li>
+<li>
+<p>Sparx5 and LAN969x: TAS guard band, GCL and preemption status fixes</p>
+</li>
+<li>
+<p>Sparx5 and LAN969x: SerDes speed and media apply as one transaction, 10G ports transmit after 2.5G, a lone device on a taxi transmits</p>
+</li>
+<li>
+<p>Sparx5 and LAN969x: link-local IP multicast is copied to the CPU, which fixes IPv6 neighbor discovery with snooping disabled</p>
+</li>
+<li>
+<p>Sparx5, LAN966x and LAN9645x: stale TX frames no longer keep their in-flight slot, and the adjfine CLKCFG_DIS domain bit is fixed</p>
+</li>
+<li>
+<p>LAN966x: FDMA reload, page pool leak, receive data sync and XDP frame handling fixes</p>
+</li>
+<li>
+<p>LAN966x: timestamping can be disabled when no PTP traps are installed</p>
+</li>
+<li>
+<p>LAN966x, LAN969x, Sparx5 and LAN9645x: AFI frame removal and hijack timing, error reporting, and MRP and CFM handling</p>
+</li>
+<li>
+<p>Ocelot: stats workqueue and FDMA address fixes, including the DT physical FDMA address</p>
+</li>
+<li>
+<p>MACB: DSA conduit checksum offload, scatter-gather and NAPI configuration</p>
+</li>
+<li>
+<p>PHY drivers: LAN9645x and LAN8814 statistics, loopback and register write fixes, and VSC8514 init values</p>
+</li>
+<li>
+<p>Sparx5, LAN966x and LAN9645x: PTP time of day (time domain selection, TOD fraction) and adjfine of 0 ppm fixes</p>
+</li>
+<li>
+<p>LAN9645x: bridge, VLAN tag, flooding and MAC table fixes</p>
+</li>
+<li>
+<p>LAN9645x: PTP over HSR (RX timestamp and leg, peer delay messages, TX timestamp matching)</p>
+</li>
+<li>
+<p>Sparx5 and LAN969x: directed HSR frames are injected to the LREA of their redbox</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>XStaX:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Sparx5 appl: reset the switch core and CPU on watchdog pretimeout</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_u_boot"><a class="anchor" href="#_u_boot"></a>U-Boot</h3>
+<div class="sect3">
+<h4 id="_features_4"><a class="anchor" href="#_features_4"></a>Features</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>arm: dts: sparx5: pcb135: add the SFP28 cages</p>
+</li>
+<li>
+<p>arm: lan969x: make the LAN969x SoC an ARCH_ symbol</p>
+</li>
+<li>
+<p>net: phy: wait briefly for a link partner before giving up on a port</p>
+</li>
+<li>
+<p>board: microchip: add a minimal Sparx5 example board</p>
+</li>
+<li>
+<p>configs: sparx5: add the EDS-X and LAN8044 to the pcb13x images (RM2-89)</p>
+</li>
+<li>
+<p>net: mscc_eswitch: sparx5: add switch sfp to show each SFP cage and its module</p>
+</li>
+<li>
+<p>configs: sparx5: pcb13x: enable I2C</p>
+</li>
+<li>
+<p>net: phy: add the Microchip LAN8044 (Malibu-25) PHY driver (RM2-87)</p>
+</li>
+<li>
+<p>net: phy: malibu25: decode SFP modules with the shared helpers</p>
+</li>
+<li>
+<p>arm: dts: sparx5: add the I2C bus recovery pins</p>
+</li>
+<li>
+<p>net: mscc_eswitch: add clause-45 MDIO support to mscc_miim/mscc_mdio</p>
+</li>
+<li>
+<p>arm: sparx5: make the Sparx5 SoC an ARCH_ symbol</p>
+</li>
+<li>
+<p>net: mscc_eswitch: sparx5: negotiate 1000BASE-X on an SFP cage on the SerDes</p>
+</li>
+<li>
+<p>i2c: muxes: add a pinctrl-based mux</p>
+</li>
+<li>
+<p>net: mscc_eswitch: sparx5: negotiate (Q)SGMII in-band for in-band-status ports</p>
+</li>
+<li>
+<p>net: add helpers that tell what an SFP module is</p>
+</li>
+<li>
+<p>doc: board: microchip: describe adding a Sparx5 board</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_bug_status"><a class="anchor" href="#_bug_status"></a>Bug Status</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_linux_kernel_2"><a class="anchor" href="#_linux_kernel_2"></a>Linux Kernel</h3>
+<div class="paragraph">
+<p>These bugs are known but not fixed in this release of the BSP:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 11.1111%;">
+<col style="width: 44.4444%;">
+<col style="width: 44.4445%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Reference</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Remark and possible workaround</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1149</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ghibli Managed: High 1PPS time error observed</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1151</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ghibli Managed: PTP Twostep not working with HSR</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">To be verified, PTP over HSR was reworked in this release</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1186</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lan966x: egress tagging limited to one native VID (rejects a valid second untagged VLAN and breaks a vlan_default_pvid change)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1190</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lan966x: LAG aggregation-PGID update globally resets, disrupting unrelated bonds (stability)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1192</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lan966x: ingress mirror copy carries internal VID 4095 on the monitor port</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1194</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lan966x: tc-flower template destroy doesn&#8217;t restore all IS2 frame-type selectors (lookup stuck on MAC_ETYPE)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1195</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lan966x: incomplete host RX termination on standalone ports (missing uc_sync + allmulti flood)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1199</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lan966x: IS2 VCAP-trapped frames not re-forwarded by the bridge (offload_fwd_mark)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1216</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sparx5: lan969x HSR does not copy multicast to host under allmulti (IEC 62439-3 p60)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1228</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lan966x: tc-flower filter accepted on a sibling chain whose lookup keyset is owned by a template</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1230</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lan966x: ES0 vlan push always adds an inner tag with the classified VID, leaking VID 0 on vlan-unaware bridged ports</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1231</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lan966x: police action rejected in IS1 lookups 1 and 2 by a restriction meant for IS2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1232</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lan966x: no ndo_vlan_rx_add_vid - local termination broken for an 8021q upper on a vlan-aware bridge port</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1247</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sparx5: shared PSFP flow meter programmed as DLB_IDX 0 - stream is not policed and the pool entry leaks (upstream fix to backport)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1248</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sparx5: qos netlink DSCP to prio/dpl map not implemented on lan969x - the genl op is a stub returning -EPERM</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1249</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sparx5: tc chain template accepted but not applied on lan969x - a filter fitting the template is rejected for want of a keyset</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1250</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sparx5: no ndo_vlan_rx_add_vid on lan969x - all traffic in an 8021q upper&#8217;s VLAN is discarded on a vlan-aware bridge port</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1251</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sparx5: lan969x HSR-SAN CPU-injected unicast to a known ring DAN also egresses the interlink</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1252</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sparx5: incomplete host RX termination on standalone ports on lan969x - no uc_sync, promisc or allmulti</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1253</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sparx5: egress tagging limited to one native VID on lan969x - rejects a valid second untagged VLAN and breaks a vlan_default_pvid change</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1255</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sparx5: tc police is offloaded as an ISDX-keyed PSFP flow meter, so it is rejected in IS2 and ES2 and the 32 entry ACL policer is never used</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1258</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MRP: Return Code error observed in the device, when configuring ports to MRM/MRC on Ghibli managed with latest build</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1273</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TAS: a taprio replace with a base time off the old cycle grid does not truncate the last old cycle (IEEE 802.1Q-2018 Q.5), and cycle-time-extension is rejected</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1290</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lan9645x: frames from the CPU get the bridge pvid tag on VLAN-aware ports</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1292</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lan9645x: RPS and packet fanout on the conduit misparse frames with popped VLAN tags</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1294</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lan966x: frames from the CPU get an extra VID 0 tag on VLAN-aware ports without an untagged VLAN</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1295</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lan966x: IPv6 neighbour discovery to a bridge with mcast_snooping 0 fails</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1296</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lan966x: unregistered multicast and unknown unicast on a bridge do not reach the CPU</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1297</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lan966x: a port joining a bridge learns while the bridge holds it disabled</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1298</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sparx5: frames from the CPU get an extra VID 0 tag on VLAN-aware ports without an untagged VLAN</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1299</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sparx5: no frames reach the CPU in a VLAN shared only with a foreign bridge port</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1301</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sparx5: unregistered multicast and unknown unicast on a bridge do not reach the CPU</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1302</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sparx5: unknown unicast and unregistered multicast are not forwarded to foreign bridge ports</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1303</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sparx5: deleting one host group removes CPU delivery of other groups on the same MAC</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1305</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sparx5: VID 1 is forwarded on VLAN-aware bridge ports without VID 1 membership</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1306</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lan9645x: 802.1ad bridge join and protocol change are accepted but not offloaded</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1307</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lan966x: 802.1ad bridge join and protocol change are accepted but not offloaded</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1308</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sparx5: 802.1ad bridge join and protocol change are accepted but not offloaded</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1313</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">micrel: LAN8814 PTP timestamps are lost when several ports timestamp at a high message rate</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1322</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sparx5: TAS schedule is not resynchronised after a PHC step on lan969x</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1323</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lan966x: TAS schedule is not resynchronised after a PHC step</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1341</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lan9645x: a port joining a bridged bond loses the untagged PVID of the bond (DSA 8021q VLAN restore)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1344</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lan9645x: VLANs replayed to a port stay on it when its join to a bridged bond fails (bridge core offload error path)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1347</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">net: dsa: a port joining or leaving a bridged bond does not get the multicast router and snooping state of the bond</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1371</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lan966x: a deleted host MDB group keeps its MAC table entry after a port joined and left the bridge</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1374</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lan966x, sparx5: learned MAC table entries of a port are not flushed when it leaves the bridge or stops learning</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1375</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sparx5: a frame redirected from a VLAN-aware bridge port to a standalone port loses its VLAN tag</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1376</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sparx5: IS2 trapped frames are not forwarded by the bridge (offload_fwd_mark)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1378</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lan966x, sparx5: a static FDB entry for an already learned MAC is not locked and ages out</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1380</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sparx5: a user static FDB entry is reported back to the bridge as learned</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1381</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sparx5: the MAC table age scan notifies the bridge without RTNL, a static entry delete trips ASSERT_RTNL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1383</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lan9645x: the DSA driver never sets CUPHY_LED_CFG.LED_BLINK_MODE in managed mode, so individual LED mode is unreachable from DT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1386</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sparx5: a port moved from forwarding to the learning STP state keeps forwarding in hardware</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1389</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lan966x: TX timestamps lost because pending requests are freed after one jiffy, timestamp IDs reused while pending, IFH in the error queue packet</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1390</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sparx5/lan969x: TX timestamps lost when frames are held longer than the 10 ms stale timeout, timestamp IDs reused while pending, IFH in the error queue packet</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1392</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sparx5: a tc flower redirect or mirror to a netdev outside the switch corrupts the stack and resets the board</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1413</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sparx5: lockdep reports an irq lock inversion on ptp_ts_id_lock in the PTP interrupt handler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1414</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lan9645x: freeing a FRER member stream unmaps the wrong ISDX</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fix in progress</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1416</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lan966x: learned MAC entries are not reported to the bridge when they are learned during the analyzer interrupt scan</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1424</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sparx5: lan969x CPU cannot send on the HSR ring while the redbox LREA has no carrier</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fix in progress</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1425</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sparx5: lan969x redbox LRE stops transmitting until chip reset after its MAC TX was reset, e.g. by ip link set down/up</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fix in progress</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DBB-1429</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lan9645x: SerDes is set up for a 125 MHz reference when only SGPIO_EN is strapped high</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">None</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  This page was built using <a href="https://antora.org">Antora</a>
+</footer>
+<script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>

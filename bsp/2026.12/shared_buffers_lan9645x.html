@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Shared Buffers (LAN9645X) :: Microchip UNG BSP Documentation</title>
+    <meta name="generator" content="Antora 3.1.14">
+    <link rel="stylesheet" href="../../_/css/site.css">
+    <link rel="icon" href="../../_/img/favicon.ico" type="image/x-icon">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="../..">Microchip UNG BSP Documentation</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="bsp" data-version="2026.12">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="index.html">BSP Releases</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="index.html">ReadMe</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="release-notes/nav.html">Release Notes</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="introduction.html">Introduction</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="getting-started.html">Getting started</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="building/buildroot-build.html">Buildroot Build</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="building/yocto-build.html">Yocto Build</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="bootloader.html">Bootloader</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="bootloader-sparx5.html">Sparx5 boards</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="bootloader-lan969x.html">LAN969x boards</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Supported HW</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="supported-hw/lan966x.html">LAN966x</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-boot.html">Booting</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-tfa.html">SecureBoot</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-tfa_ctl.html">TFA_CTL</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-overlays.html">Overlays</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-flexcom.html">FLEXCOM</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-usart.html">USART</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-spi.html">SPI</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-i2c.html">I2C</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-qspi.html">QSPI</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-mmc.html">MMC</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-pinctrl.html">GPIO</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-mcan.html">MCAN</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-wdt.html">Watchdog Timer</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-aes-sha.html">Crypto HW Accelerators</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-otp.html">OTP Configuration from Linux userspace</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan966x-udphs.html">UDPHS - USB Device</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="supported-hw/sparx5.html">Sparx5</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/sparx5-boot.html">Booting</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/sparx5-qusxgmii.html">QUSXGMII</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/sparx5-wdt.html">Hardware Watchdog</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="supported-hw/lan969x.html">LAN969x</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-boot.html">Booting</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-usxgmii.html">USXGMII</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-tfa.html">SecureBoot</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-verified-boot.html">Verified Boot</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-flexcom.html">FLEXCOM</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-usart.html">USART</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-spi.html">SPI</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-i2c.html">I2C</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-qspi.html">QSPI</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-mmc.html">MMC</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-pinctrl.html">GPIO</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-sgpio.html">SGPIO</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-mcan.html">MCAN</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/sparx5-wdt.html">Hardware Watchdog</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-otp.html">OTP Configuration from Linux userspace</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan969x-usb.html">USB Host Device</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="supported-hw/lan9645x.html">LAN9645x</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="supported-hw/lan9645x-host-use.html">Using LAN9645x with a host board</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="supported-hw/peripherals_overview.html">Peripherals Overview</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="supported-hw/device_tree_link_modes.html">Device Tree Link Modes</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="supported-hw/create-secureboot.html">Creating SecureBoot Images</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="supported-hw/restore-secureboot.html">Restoring SecureBoot Images</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="supported-hw/secureboot-monitor-mode.html">SecureBoot Monitor Mode</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="supported-hw/pcie-rpi4cm.html">PCIe Endpoint with RPI CM4</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="supported-hw/lan966x-spi-host.html">LAN9662 as a SPI host</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="supported-hw/otp-fields.html">Common OTP fields</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="network_overview.html">Network</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="tools_overview.html">Tools</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="front_ports.html">Front Ports</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="tuning_performance.html">Tuning Network Performance</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="shared_buffers_lan9645x.html">Shared Buffers (LAN9645X)</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">L2 Bridge</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="bridge_configuration.html">Bridge Configuration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Frame Forwarding</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="forwarding_overview.html">Forwarding Overview</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="frame_meta_data.html">Frame Metadata</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="tc/tc-intro.html">TC Introduction</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="tc/tc-flower-vcap.html">TC and VCAP</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="vcap_tool.html">VCAP tool</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Ingress</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="basic_qos.html">Basic QoS</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="dcb_qos.html">DCB QoS Classification</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="tc/tc-is1.html">Classification (IS0/IS1)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="tc/tc-is2.html">ACL (IS2)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="policing.html">Policing</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="policing_bum_lan9645x.html">Storm Policer (LAN9645X)</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Egress</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="scheduling.html">Scheduling</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="frame_preemption.html">Frame Preemption (deprecated)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="frame_preemption_upstream.html">Frame Preemption</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="shaping.html">Shaping</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="tc/tc-es2.html">Egress ACL (ES2)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="tc/tc-etag.html">Basic VLAN tagging</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="tc/tc-es0.html">Rewriter VLAN tagging (ES0)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="psfp.html">PSFP</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="frer.html">FRER</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="frer_lan966x.html">LAN966x FRER</a>
+  </li>
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="frer_lan9645x.html">LAN9645x FRER</a>
+  </li>
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="frer_sparx5.html">Sparx5/LAN969x FRER</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="cqf.html">CQF</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="l3_unicast_routing.html">L3 Unicast Routing</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Protection switching</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="mrp.html">MRP</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="cfm.html">CFM</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="ptp.html">PTP</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="ptp_over_hsr.html">PTP over HSR</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="ptp_over_prp.html">PTP over PRP</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="redbox.html">HSR/PRP</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="xdp.html">eXpress Data Path (XDP)</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="port_security.html">802.1X Port Security</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">BSP Releases</span>
+    <span class="version">2026.12</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="index.html">BSP Releases</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="index.html">2026.12</a>
+        </li>
+        <li class="version">
+          <a href="../2026.09/index.html">2026.09</a>
+        </li>
+        <li class="version">
+          <a href="../2026.06/index.html">2026.06</a>
+        </li>
+        <li class="version">
+          <a href="../2026.03/index.html">2026.03</a>
+        </li>
+        <li class="version">
+          <a href="../2025.12/index.html">2025.12</a>
+        </li>
+        <li class="version">
+          <a href="../2025.09/index.html">2025.09</a>
+        </li>
+        <li class="version">
+          <a href="../2025.06/index.html">2025.06</a>
+        </li>
+        <li class="version">
+          <a href="../2025.06-1/index.html">2025.06-1</a>
+        </li>
+        <li class="version">
+          <a href="../2025.03/index.html">2025.03</a>
+        </li>
+        <li class="version">
+          <a href="../2024.12/index.html">2024.12</a>
+        </li>
+        <li class="version">
+          <a href="../2024.09/index.html">2024.09</a>
+        </li>
+        <li class="version">
+          <a href="../2024.06/index.html">2024.06</a>
+        </li>
+        <li class="version">
+          <a href="../2024.03/index.html">2024.03</a>
+        </li>
+        <li class="version">
+          <a href="../2024.03-1/index.html">2024.03-1</a>
+        </li>
+        <li class="version">
+          <a href="../2023.12/index.html">2023.12</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <a class="title" href="#">Older (on AWS)</a>
+      <ul class="versions">
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2023.09-1.html">2023.09-1</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2023.09.html">2023.09</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2023.06.html">2023.06</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2023.03.html">2023.03</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2022.12.html">2022.12</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2022.09.html">2022.09</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2022.06.html">2022.06</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2022.03.html">2022.03</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2021.12.html">2021.12</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2021.09.html">2021.09</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="index.html">BSP Releases</a></li>
+    <li><a href="network_overview.html">Network</a></li>
+    <li><a href="shared_buffers_lan9645x.html">Shared Buffers (LAN9645X)</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">2026.12</button>
+  <div class="version-menu">
+    <a class="version is-current" href="shared_buffers_lan9645x.html">2026.12</a>
+    <a class="version is-missing" href="../2026.09/index.html">2026.09</a>
+    <a class="version is-missing" href="../2026.06/index.html">2026.06</a>
+    <a class="version is-missing" href="../2026.03/index.html">2026.03</a>
+    <a class="version is-missing" href="../2025.12/index.html">2025.12</a>
+    <a class="version is-missing" href="../2025.09/index.html">2025.09</a>
+    <a class="version is-missing" href="../2025.06/index.html">2025.06</a>
+    <a class="version is-missing" href="../2025.06-1/index.html">2025.06-1</a>
+    <a class="version is-missing" href="../2025.03/index.html">2025.03</a>
+    <a class="version is-missing" href="../2024.12/index.html">2024.12</a>
+    <a class="version is-missing" href="../2024.09/index.html">2024.09</a>
+    <a class="version is-missing" href="../2024.06/index.html">2024.06</a>
+    <a class="version is-missing" href="../2024.03/index.html">2024.03</a>
+    <a class="version is-missing" href="../2024.03-1/index.html">2024.03-1</a>
+    <a class="version is-missing" href="../2023.12/index.html">2023.12</a>
+  </div>
+</div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="3">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Shared Buffers (LAN9645X)</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+This page applies to the LAN9645X only. It is the only Microchip switch in
+this BSP whose driver exposes the queue system watermarks through <code>devlink-sb</code>.
+On LAN966x, LAN969x and SparX-5 the buffer watermarks are not configurable from
+user space, and none of the commands on this page will find a shared buffer to
+operate on.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_overview"><a class="anchor" href="#_overview"></a>1. Overview</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The LAN9645X queue system holds frames in 160 kB of packet memory, addressed in
+64 byte cells, and tracks them with a table of 1280 frame references. A frame
+consumes one reference and at least two cells, since the queue system charges
+every frame some overhead on top of its wire length, which takes even the smallest
+64 byte frame past one cell.</p>
+</div>
+<div class="paragraph">
+<p>The two resources are therefore dimensioned to match, and memory is always the
+one that runs out. 1280 references times two cells is 163840 bytes, the whole
+packet memory, so at the smallest frame size the two are exhausted together, and
+at any larger size memory goes first. The reference watermarks are left at their
+reset values for this reason and nothing on this page recommends changing them.</p>
+</div>
+<div class="paragraph">
+<p>Before a frame is accepted the queue system compares the resources it would
+consume against a set of watermarks. The watermarks are organised as four
+parallel lookups, and each lookup asks a different question:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Resource</th>
+<th class="tableblock halign-left valign-top">Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Memory per source</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">How much packet memory may frames arriving on this port hold?</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">References per source</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">How many frame references may frames arriving on this port hold?</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Memory per destination</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">How much packet memory may frames leaving on this port hold?</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">References per destination</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">How many frame references may frames leaving on this port hold?</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Within each lookup there are reservations and a shared area. A reservation is
+private: a frame of that (port, class) is admitted against it without competing
+with anything else, which is what makes a guarantee real. The shared area is what
+the sharing watermarks allow, and every port competes for it. It is not literally
+the memory left over after the reservations, see <a href="#budget">Buffer templates</a>.</p>
+</div>
+<div class="paragraph">
+<p>The essential consequence, and the thing worth remembering before changing any
+value on this page, is that <strong>what a watermark protects is decided by which
+consumption it is compared against</strong>. A per (port, class) reservation can protect
+one class, because nothing else is counted against it. A per port reservation
+aggregates all eight classes of that port, so a busy class consumes it first and
+it cannot protect a quiet class on the same port.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_what_the_driver_configures_by_default"><a class="anchor" href="#_what_the_driver_configures_by_default"></a>2. What the driver configures by default</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>At probe the driver reserves 1664 bytes for every QoS class of every queue
+system port, on both the ingress and the egress side, sizes the eight per class
+shares, and enables per class guarantees. The per port reservations and the colour
+sharing watermark keep their reset values.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 16.6666%;">
+<col style="width: 50.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Watermark</th>
+<th class="tableblock halign-left valign-top">Default</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reservation per (port, class), ingress</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1664 B</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Private memory for frames arriving on this port in this class. Also the
+  priority flow control transmit trigger, see <a href="#pfc">Priority flow control and the ingress reservation</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reservation per (port, class), egress</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1664 B</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Private memory for frames leaving on this port in this class.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reservation per port, ingress</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0 B</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No per port floor on the ingress side.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reservation per port, egress</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2944 B</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reset value, left alone.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sharing watermark per class</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">16384 B to 23552 B</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Graded by class in 1 kB steps, summing to 159744 B. Each is that class&#8217;s own
+  allowance, see below.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Colour sharing watermark</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Maximum</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Left at reset, which is the colour blind configuration. The bridge maps DEI to
+  drop precedence, so lowering this would drop DEI tagged frames.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The 1664 bytes come from a 1700 byte constant written in 64 byte cells, which
+truncates to 26 cells. That is not a round number by accident: it is one cell
+more than the queue system charges for a maximum length tagged frame at MTU 1500,
+and the extra cell is what stops priority flow control from emitting a pause frame
+for every frame received. See <a href="#pfc">Priority flow control and the ingress reservation</a>.</p>
+</div>
+<div class="paragraph">
+<p>Two further settings apply to the internal CPU port only. It may not use shared
+memory at all, so CPU bound frames rely entirely on its reservation, and it
+discards frames once that reservation is full rather than holding them in the
+ingress queues where they would block traffic to other destinations.</p>
+</div>
+<div class="sect2">
+<h3 id="guarantees"><a class="anchor" href="#guarantees"></a>2.1. Per class guarantees</h3>
+<div class="paragraph">
+<p>The driver enables per class guarantees for all eight classes. This changes what
+the eight sharing watermarks mean, and the difference matters.</p>
+</div>
+<div class="paragraph">
+<p>Without it, a sharing watermark is a cutoff on the <strong>total</strong> shared memory in use:
+a frame of that class is refused once overall shared use passes the class
+threshold. The eight classes are then ranked against one aggregate, and a class
+with a low threshold loses access to the shared area entirely whenever the higher
+classes are busy. With it, each watermark is that class&#8217;s own allowance and a
+class cannot be squeezed out by the others.</p>
+</div>
+<div class="paragraph">
+<p>Without per class guarantees, the classes that suffer most are the ones that need
+the shared area most. A class that is gated into a short window of a <code>taprio</code> cycle
+receives its frames in bursts and has to buffer them until its gate opens. If a
+higher class is busy all the time, total shared use stays above the lower class&#8217;s
+threshold, and the gated class&#8217;s frames are dropped on arrival even though its
+egress port is idle. With per class guarantees the gated class always has its own
+share to buffer into, however busy the other classes are.</p>
+</div>
+<div class="paragraph">
+<p>Enabling per class guarantees is also why the driver resizes the shares. The reset
+values of the shares are 58 kB to 72 kB per class and sum to 532480 bytes, which is
+3.25 times the 163840 byte packet memory. Without per class guarantees each share is
+a cutoff on total shared use, and a cutoff larger than the packet memory is never
+reached, so the large reset values do no harm. With per class guarantees each share
+is memory set aside for one class, and the packet memory cannot set aside 532480
+bytes. The driver therefore scales the eight shares down until they fit in the packet
+memory, and keeps the higher classes larger than the lower ones as the reset values
+do.</p>
+</div>
+<div class="paragraph">
+<p>A share is the ceiling on what one class may hold of the shared area, so it bounds
+an aggressor as well as protecting a victim. That is what makes the graded shape
+worth keeping: a class that floods cannot take more than its own share, and the
+highest class is capped at 23552 bytes rather than the 73728 the reset value
+allowed.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_devlink_sb_interface"><a class="anchor" href="#_the_devlink_sb_interface"></a>3. The devlink-sb interface</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The switch presents two shared buffers, one per resource kind. The switch is
+addressed by its <code>devlink</code> handle, and its ports by that handle
+plus the port index. Both come from <code>devlink</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">devlink sb show
+# platform/lan9645x-switch.11.auto:
+#   sb 0 size 163840 ing_pools 8 eg_pools 8 ing_tcs 8 eg_tcs 8
+#   sb 1 size 1280 ing_pools 8 eg_pools 8 ing_tcs 8 eg_tcs 8
+
+DEV=platform/lan9645x-switch.11.auto
+devlink sb pool show $DEV
+devlink port show</code></pre>
+</div>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Shared buffer</th>
+<th class="tableblock halign-left valign-top">Size</th>
+<th class="tableblock halign-left valign-top">Cell size</th>
+<th class="tableblock halign-left valign-top">Thresholds are given in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sb 0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">163840</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">64</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">bytes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sb 1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1280</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">frame references</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Each shared buffer has one pool per QoS class per direction, ingress first:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Pool</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0 to 7</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The ingress share of the shared area for classes 0 to 7.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">8 to 15</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The egress share of the shared area for classes 0 to 7.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>So the pool for a class is its class number on ingress, and 8 plus its class
+number on egress. A threshold for <code>sb 0</code> is rounded down to whole 64 byte cells,
+so give multiples of 64 if you want the value you asked for.</p>
+</div>
+<div class="paragraph">
+<p>How the objects fit together, for <code>sb 0</code> and one port. <code>sb 1</code> has the same layout in
+frame references. The class columns line up, and a class may only use the pool in its
+own column.</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>                  class 0    1    2    3    4    5    6    7
+
+Shared area, switch wide
+                     +----+----+----+----+----+----+----+----+
+  ingress pools      |  0 |  1 |  2 |  3 |  4 |  5 |  6 |  7 |
+                     +----+----+----+----+----+----+----+----+
+  egress pools       |  8 |  9 | 10 | 11 | 12 | 13 | 14 | 15 |
+                     +----+----+----+----+----+----+----+----+
+  size of each pool = that class's share
+  devlink sb pool set $DEV sb 0 pool &lt;pool&gt; size &lt;bytes&gt;
+
+Reservations of port $DEV/1, the same for ingress and for egress
+                     +----+----+----+----+----+----+----+----+
+  per class          | tc | tc | tc | tc | tc | tc | tc | tc |
+                     +----+----+----+----+----+----+----+----+
+  devlink sb tc bind set $DEV/1 sb 0 tc &lt;class&gt; type &lt;dir&gt; pool &lt;pool&gt; th &lt;bytes&gt;
+                     +---------------------------------------+
+  per port           |            all classes                |
+                     +---------------------------------------+
+  devlink sb port pool set $DEV/1 sb 0 pool &lt;0 or 8&gt; th &lt;bytes&gt;</pre>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_setting_reservations"><a class="anchor" href="#_setting_reservations"></a>3.1. Setting reservations</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Command</th>
+<th class="tableblock halign-left valign-top">Writes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>devlink sb tc bind set</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The reservation for one (port, class) pair, in the given direction.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>devlink sb port pool set</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The reservation for one port, aggregated over all classes.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>devlink sb pool set</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The share of the shared area available to one class, in one direction.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Reserve 4096 bytes of egress memory for class 5 on <code>lan1</code>, then read it back.
+Class 5 on egress draws on pool 13:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">devlink sb tc bind set $DEV/1 sb 0 tc 5 type egress pool 13 th 4096
+devlink sb tc bind show $DEV/1 sb 0 tc 5 type egress</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A class may only be bound to the pool of its own class, because the shared area
+is divided per class rather than per port and class. Naming any other pool fails
+and says which one to use, rather than accepting an index it would then ignore.</p>
+</div>
+<div class="paragraph">
+<p>Give a port an 8192 byte egress floor across all of its classes. The per port
+reservation is not per class, so it takes the first pool of the direction, 0 for
+ingress and 8 for egress:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">devlink sb port pool set $DEV/1 sb 0 pool 8 th 8192</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_sizing_a_classs_share_of_the_shared_area"><a class="anchor" href="#_sizing_a_classs_share_of_the_shared_area"></a>3.2. Sizing a class&#8217;s share of the shared area</h3>
+<div class="paragraph">
+<p>The pool sizes are the eight per class shares of what is left after the
+reservations. Give class 5 24 kB of the egress shared area:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">devlink sb pool set $DEV sb 0 pool 13 size 24576 thtype static
+devlink sb pool show $DEV sb 0 pool 13</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The size is read back from the hardware, so what <code>show</code> reports is the watermark
+in force. Note that these are only meaningful because the driver enables per
+class guarantees, see <a href="#guarantees">Per class guarantees</a>. The colour sharing watermark is not exposed
+and stays at maximum, because it is switch wide rather than per class and
+lowering it would drop DEI tagged frames.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_reading_occupancy"><a class="anchor" href="#_reading_occupancy"></a>3.3. Reading occupancy</h3>
+<div class="paragraph">
+<p>Occupancy tells you what the queue system actually used, which is the only honest
+way to size a reservation. The maximum is a high water mark that clears when
+read, so clear it, apply load, then read.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">devlink sb occupancy clearmax $DEV
+# apply traffic
+devlink sb occupancy snapshot $DEV
+devlink sb occupancy show $DEV/1</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_what_devlink_sb_cannot_reach"><a class="anchor" href="#_what_devlink_sb_cannot_reach"></a>4. What devlink-sb cannot reach</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The interface covers the reservations and the per class shares. What it does not
+reach is the internal CPU port, which has no bridge port to address, and the two
+switch wide watermarks.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 20%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Watermark</th>
+<th class="tableblock halign-left valign-top">Reachable</th>
+<th class="tableblock halign-left valign-top">Why not</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reservation per (port, class), front ports</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reservation per port, front ports</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reservation for the internal CPU port</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The internal CPU port is not a bridge port, so it has no <code>devlink</code> port and
+  cannot be addressed. This is reserved by the DSA driver.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sharing watermark per class</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">It is the size of that class&#8217;s pool.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Per class guarantee mode</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Set once by the driver for all eight classes.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Colour sharing watermark</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Left at maximum on purpose.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The network port used as the CPU link, where one is configured, is an ordinary
+front port and is reachable. Its frames carry the internal header and a prefix,
+so they are larger than a front port&#8217;s and its reservations should be sized from
+the conduit MTU rather than the port MTU.</p>
+</div>
+<div class="sect2">
+<h3 id="_reading_the_table_directly"><a class="anchor" href="#_reading_the_table_directly"></a>4.1. Reading the table directly</h3>
+<div class="paragraph">
+<p>Two devlink regions expose the watermark index space, for when the per object views
+above are not the shape wanted.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Region</th>
+<th class="tableblock halign-left valign-top">Size</th>
+<th class="tableblock halign-left valign-top">Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>qsys_res_cfg</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2048 B</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The watermarks, one <code>u16</code> per entry, which holds <code>WM_HIGH</code> without loss at 9 bits.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>qsys_res_stat</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4096 B</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Current and maximum use, one <code>u32</code> per entry holding two 12 bit fields.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Both are direct read only and declare no snapshots, so a read fetches the range
+asked for and <code>devlink region new</code> is not available. The address is a byte offset
+into the region, so entry N is at <code>2 * N</code> in <code>qsys_res_cfg</code> and <code>4 * N</code> in
+<code>qsys_res_stat</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash"># the whole watermark table
+devlink region read $DEV/qsys_res_cfg address 0 length 2048
+
+# the eight per class shares, ingress, entries 216 to 223
+devlink region read $DEV/qsys_res_cfg address 432 length 16
+
+# the eight per class shares, egress, entries 728 to 735
+devlink region read $DEV/qsys_res_cfg address 1456 length 16</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The index space is four resources of 256 entries: memory per source at 0, references
+per source at 256, memory per destination at 512 and references per destination at
+768. Within each, the per (port, class) reservations are entries 0 to 95 as
+<code>8 * port + class</code>, the per class shares 216 to 223, the per port reservations 224 to
+235, and the colour sharing watermarks 254 and 255.</p>
+</div>
+<div class="paragraph">
+<p>A value decodes as bits 7 to 0 multiplied by 16 when bit 8 is set and by 1 otherwise,
+in units of 64 bytes for memory or one frame reference for references. So a per class
+share of 16384 bytes reads as <code>0x0110</code>.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+Reading <code>qsys_res_stat</code> clears the maximum use counters for the entries
+read, exactly as <code>devlink sb occupancy</code> does. The region does not write to the
+hardware, but it is not free of effect.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="pfc"><a class="anchor" href="#pfc"></a>5. Priority flow control and the ingress reservation</h2>
+<div class="sectionbody">
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+The ingress reservation is overloaded. It is both an admission
+threshold and the trigger for transmitting priority flow control pause frames.
+Lowering it below the value derived here will make a port emit pause frames
+continuously while nothing is congested.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>The two uses are compared differently. Admission is checked <strong>before</strong> the frame is
+added, so a reservation that covers one frame admits that frame. The flow control
+condition is checked <strong>after</strong> the frame is added, so a reservation that covers
+exactly one frame is already exceeded by the first frame and asserts pause. The
+reservation must therefore hold one maximum length frame plus one more cell:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>ingress reservation = roundup(MTU + 38, 64) + 64 bytes</pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>roundup(MTU + 38, 64)</code> is what the queue system charges for a maximum length frame,
+and the <code>+ 64</code> is the extra cell. The 38 bytes are the Ethernet header, one VLAN tag,
+the frame check sequence and the per frame overhead the queue system adds. The VLAN
+tag is counted because carrying a priority code point is how a class is signalled in
+the first place.</p>
+</div>
+<div class="paragraph">
+<p>The boundary is sharp. One cell below the value the formula gives, an uncongested
+port emits pause frames continuously; at the value it emits none.</p>
+</div>
+<div class="paragraph">
+<p>Two properties of this failure make it easy to miss. It sends two pause frames per
+received frame, so the peer is asked to stop and start again for every frame, and it
+loses nothing, so throughput counters and drop counters both look healthy. The
+symptom is visible only as <code>tx_pause</code> on the port and as degraded performance at the
+far end.</p>
+</div>
+<div class="sect2">
+<h3 id="_the_mtu_ceiling"><a class="anchor" href="#_the_mtu_ceiling"></a>5.1. The MTU ceiling</h3>
+<div class="paragraph">
+<p>The driver&#8217;s 1664 byte reservation is exactly right at MTU 1500 and is one cell
+short from MTU 1563 upwards.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">MTU</th>
+<th class="tableblock halign-left valign-top">Reservation needed</th>
+<th class="tableblock halign-left valign-top">Driver default of 1664 B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1664 B</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Correct</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1562</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1664 B</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Correct, with no margin left</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1563</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1728 B</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">One cell short, pause frames are emitted</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9152 B</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Far short</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+If you raise the MTU above 1562 on a port that uses priority flow
+control, raise its ingress reservations to match. The driver does not do this for
+you.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>That is a deliberate choice rather than an omission. A reservation large enough
+for priority flow control on every port and class costs <code>reservation x 80</code>, which
+is 133120 bytes of the 163840 available at MTU 1500, consumes the entire packet
+memory at MTU 1900, and does not fit at all above MTU 1946. An automatic
+adjustment would therefore have to decide silently which ports and classes stop
+being lossless, and it would overwrite whatever buffer configuration had been
+set deliberately. Sizing buffers for a large MTU means choosing which traffic is
+protected, and that choice belongs to whoever knows the deployment.</p>
+</div>
+<div class="paragraph">
+<p>More generally, buffer reservations scale with the MTU. Anyone changing the
+reservations on this page should size them from the largest frame the port will
+carry.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="budget"><a class="anchor" href="#budget"></a>6. Buffer templates</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The default reservations are uniform: every port and class gets the same amount,
+whether the port exists in the design or not.</p>
+</div>
+<div class="paragraph">
+<p>Before changing them, note what a reservation is and is not. Nothing is
+pre-allocated. A reservation is a condition under which a frame is admitted, not
+memory carved out of the buffer, so an idle port&#8217;s reservation is not consuming
+anything and an unused port&#8217;s reservation costs nothing at run time. The datasheet
+describes the shared area as what is left when the reservations are taken out, but
+nothing enforces that subtraction: the colour sharing watermark sits at maximum, so
+shared consumption can far exceed the nominal remainder.</p>
+</div>
+<div class="paragraph">
+<p>Two consequences. Reservations totalling more than the buffer are not fatal, they
+are guarantees that cannot all be met at the same time. And clearing reservations
+frees <strong>budget</strong> rather than throughput: on its own it changes nothing, because what
+bounds a class is its own share, so the freed budget has to be handed to the per
+class shares before it does anything.</p>
+</div>
+<div class="sect2">
+<h3 id="_reserve_only_for_the_ports_in_use"><a class="anchor" href="#_reserve_only_for_the_ports_in_use"></a>6.1. Reserve only for the ports in use</h3>
+<div class="paragraph">
+<p>The default reserves for all ten queue system ports. A design using four front
+ports plus the CPU port needs six. Clear the reservations of the ports that are
+not connected, and then spend the freed budget with <code>devlink sb pool set</code>, since
+on its own this frees budget rather than buffer:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">for port in 5 6 7 8; do
+    for tc in $(seq 0 7); do
+        devlink sb tc bind set $DEV/$port sb 0 tc $tc type ingress pool $tc th 0
+        devlink sb tc bind set $DEV/$port sb 0 tc $tc type egress pool $((8 + tc)) th 0
+    done
+done</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_choose_an_ingress_floor"><a class="anchor" href="#_choose_an_ingress_floor"></a>6.2. Choose an ingress floor</h3>
+<div class="paragraph">
+<p>Only one decision genuinely changes the reservations, and that is whether
+priority flow control is wanted:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Configuration</th>
+<th class="tableblock halign-left valign-top">Ingress reservation per class</th>
+<th class="tableblock halign-left valign-top">Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Priority flow control in use</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>roundup(MTU + 38, 64) + 64</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">One frame plus one cell, so no spurious pause frames. See <a href="#pfc">Priority flow control and the ingress reservation</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No priority flow control</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">64 B, one cell</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The ingress reservation is still needed without priority flow control. When the
+  shared area is exhausted, it is the only guarantee that this port can admit a
+  frame of this class. Admission is checked before the frame is added, so a
+  reservation of one cell admits one whole frame. The rest of the 1664 bytes can be
+  given to the class shares instead.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>No other reservation protects a class. A per port reservation in particular cannot,
+because it aggregates all eight classes of that port.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_the_budget"><a class="anchor" href="#_the_budget"></a>6.3. The budget</h3>
+<div class="paragraph">
+<p>Per direction, independently, against 163840 bytes:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>sum(reservations per (port, class))
+  + sum(reservations per port)
+  + sum(per class shares)          &lt;= 163840</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The shares belong in that sum because per class guarantees are enabled, which makes
+each one space set aside rather than a ceiling on aggregate use. The shipped
+configuration does not satisfy it and is not meant to: 133120 bytes of ingress
+reservation and 162560 of egress, once the 2944 byte per port reset is counted,
+plus 159744 bytes of shares. That leaves a nominal remainder of 30720 bytes on the
+ingress side and 1280 on the egress.</p>
+</div>
+<div class="paragraph">
+<p>Nominal is the operative word. Nothing is pre-allocated, so an idle port&#8217;s
+reservation is available to a busy one and shared use can run far above the
+remainder the subtraction implies. What bounds a class is its own share.</p>
+</div>
+<div class="paragraph">
+<p>Reserving more than the buffer holds is accepted rather than refused, because the
+shipped configuration already fills the egress side almost exactly and refusing
+over commitment would refuse most useful changes. The driver logs a warning
+instead:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">egress buffer reservations 177280 B exceed the 163840 B pool: not all guarantees
+can be met at once</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Over commitment is not fatal. Nothing is pre-allocated, so a reservation only uses
+memory when its port and class actually hold frames. As long as enough ports and
+classes are idle, the memory covers every reservation that is in use. The problem
+arises when many ports and classes hold frames at the same time. The memory in use,
+reserved and shared together, can then exceed the buffer before a class has used its
+full reservation, and that class loses frames even though its reservation promised
+to hold them. Treat the warning as a sign that
+the numbers need revisiting.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_a_worked_example"><a class="anchor" href="#_a_worked_example"></a>6.4. A worked example</h3>
+<div class="paragraph">
+<p>Six front ports at MTU 1500, priority flow control in use on all of them, with
+the internal CPU port using the reservation set by the DSA driver:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Item</th>
+<th class="tableblock halign-left valign-top">Per class</th>
+<th class="tableblock halign-left valign-top">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ingress reservation, 6 ports</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1664 B</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">79872 B</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ingress reservation, internal CPU port</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1664 B</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">13312 B</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ingress reserved</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">93184 B</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ingress shared area</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">70656 B</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Against the default of 133120 bytes reserved on the ingress side, that more than
+doubles the shared <strong>budget</strong> without giving up lossless operation on any port. To
+turn that budget into shared area, divide it between the eight classes with
+<code>devlink sb pool set</code>.</p>
+</div>
+<div class="paragraph">
+<p>Check the result against the driver&#8217;s own shares before keeping it. Dividing a
+remainder equally between eight classes can leave each one <strong>smaller</strong> than the
+graded share the driver installs, in which case the reservations were freed and the
+absorbable burst went down rather than up.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_protecting_one_queue_that_must_not_drop"><a class="anchor" href="#_protecting_one_queue_that_must_not_drop"></a>7. Protecting one queue that must not drop</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A stream whose average rate a port can carry easily can still lose a large part of
+itself to bursts, because what has to be absorbed is the burst and not the rate. A
+video stream with large key frames is the usual example: the average may be a few
+Mbit/s while a single key frame arrives as tens of kilobytes back to back.</p>
+</div>
+<div class="paragraph">
+<p><strong>What absorbs a burst is the class share, not a reservation.</strong> That is worth stating
+plainly, because the reservation is the intuitive answer and it does not work:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>A reservation is a condition under which one frame is admitted, so a per (port,
+class) reservation covers about one frame at full length. Sizing it for a burst
+does not follow, on either side of the table.</p>
+</li>
+<li>
+<p>Raising one takes that direction&#8217;s total past the pool, so the driver warns that
+not all guarantees can be met. The value is in the register and unbacked at the
+moment the burst needs it, because nothing was pre-allocated to back it.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>So the first question is not which knob to turn but how large a burst the class can
+absorb. That is its share:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Class</th>
+<th class="tableblock halign-left valign-top">Share</th>
+<th class="tableblock halign-left valign-top">Full length frames</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">16384 B</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">20480 B</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">12</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">23552 B</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">14</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>A maximum length frame at MTU 1500 is charged 1600 bytes, <code>roundup(1500 + 38, 64)</code>,
+see <a href="#pfc">Priority flow control and the ingress reservation</a>. A burst larger than the share may still get through,
+because the egress drains while the burst arrives, but it is no longer guaranteed
+and whether it survives then depends on the drain rate rather than on the
+configuration. Size the class for the burst, or move the traffic to a higher class,
+and confirm with occupancy:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">devlink sb occupancy clearmax $DEV
+# run the traffic
+devlink sb occupancy snapshot $DEV
+devlink sb occupancy show $DEV/$PORT</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>If a class needs more than its share, raise it and take the difference from the
+classes that do not need it, so the eight still sum inside the pool:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">devlink sb pool set $DEV sb 0 pool $((8 + TC)) size 32768 thtype static</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Two things are worth checking before changing any watermark at all. Marking the
+interfering traffic <strong>above</strong> the traffic to be protected asks the hardware to
+protect the interferer, since the shares are graded so a higher class holds more,
+and renumbering it below recovers most of the loss on its own. And a gate list does
+not reduce offered load, so an unpoliced stream gated to a fraction of its rate
+accumulates: policing it to its gate allocation rather than to the link rate
+removes the pressure entirely.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_troubleshooting"><a class="anchor" href="#_troubleshooting"></a>8. Troubleshooting</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_a_queue_is_losing_frames"><a class="anchor" href="#_a_queue_is_losing_frames"></a>8.1. A queue is losing frames</h3>
+<div class="paragraph">
+<p>Three counters mean three different things, and which one moved is the diagnosis.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Counter</th>
+<th class="tableblock halign-left valign-top">Port</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>dr_green_prio_&lt;n&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ingress</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A watermark refused this class. The class is at its share or its reservation, and
+  sizing the class is the fix.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>dr_tail</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ingress</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No memory left in the queue system at all, with no class attribution. Sizing one
+  class cannot fix this; the total is what needs revisiting.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tx_bufdrop</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">egress</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A watermark refused frames destined to this port, as an aggregate over classes.
+  The same drops the ingress counters break down per class, so do not add the two
+  together.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">ethtool -S lan0 | grep -E "dr_|rx_uc"
+ethtool -S lan1 | grep -E "tx_bufdrop|tx_uc"</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Note that the per class counter is structurally zero on a congested <strong>egress</strong> port,
+because the queue system charges a discard to the port the frame arrived on. Read
+the ingress port.</p>
+</div>
+<div class="paragraph">
+<p>If frames are lost while egress capacity is idle, the loss is at admission rather
+than from congestion. Which watermark to change then follows from the counter: a
+class that hit its own limit is a share to size, and an exhausted buffer is a total
+to reduce.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_a_port_sends_pause_frames_when_nothing_is_congested"><a class="anchor" href="#_a_port_sends_pause_frames_when_nothing_is_congested"></a>8.2. A port sends pause frames when nothing is congested</h3>
+<div class="paragraph">
+<p>The ingress reservation is below one frame plus one cell for the frame size in
+use. See <a href="#pfc">Priority flow control and the ingress reservation</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">ethtool -S lan0 | grep tx_pause
+devlink sb tc bind show $DEV/0 sb 0 tc 0 type ingress</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  This page was built using <a href="https://antora.org">Antora</a>
+</footer>
+<script id="site-script" src="../../_/js/site.js" data-ui-root-path="../../_"></script>
+<script async src="../../_/js/vendor/highlight.js"></script>
+<script src="../../_/js/vendor/lunr.js"></script>
+<script src="../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../.." data-snippet-length="100" data-stylesheet="../../_/css/search.css"></script>
+<script async src="../../search-index.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Sparx5 and LAN969x Watchdog :: Microchip UNG BSP Documentation</title>
+    <meta name="generator" content="Antora 3.1.14">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="icon" href="../../../_/img/favicon.ico" type="image/x-icon">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="../../..">Microchip UNG BSP Documentation</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="bsp" data-version="2026.12">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="../index.html">BSP Releases</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">ReadMe</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../release-notes/nav.html">Release Notes</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../introduction.html">Introduction</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../getting-started.html">Getting started</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../building/buildroot-build.html">Buildroot Build</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../building/yocto-build.html">Yocto Build</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../bootloader.html">Bootloader</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../bootloader-sparx5.html">Sparx5 boards</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../bootloader-lan969x.html">LAN969x boards</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Supported HW</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="lan966x.html">LAN966x</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan966x-boot.html">Booting</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan966x-tfa.html">SecureBoot</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan966x-tfa_ctl.html">TFA_CTL</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan966x-overlays.html">Overlays</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan966x-flexcom.html">FLEXCOM</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan966x-usart.html">USART</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan966x-spi.html">SPI</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan966x-i2c.html">I2C</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan966x-qspi.html">QSPI</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan966x-mmc.html">MMC</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan966x-pinctrl.html">GPIO</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan966x-mcan.html">MCAN</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan966x-wdt.html">Watchdog Timer</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan966x-aes-sha.html">Crypto HW Accelerators</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan966x-otp.html">OTP Configuration from Linux userspace</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan966x-udphs.html">UDPHS - USB Device</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="sparx5.html">Sparx5</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="sparx5-boot.html">Booting</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="sparx5-qusxgmii.html">QUSXGMII</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="3">
+    <a class="nav-link" href="sparx5-wdt.html">Hardware Watchdog</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="lan969x.html">LAN969x</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan969x-boot.html">Booting</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan969x-usxgmii.html">USXGMII</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan969x-tfa.html">SecureBoot</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan969x-verified-boot.html">Verified Boot</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan969x-flexcom.html">FLEXCOM</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan969x-usart.html">USART</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan969x-spi.html">SPI</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan969x-i2c.html">I2C</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan969x-qspi.html">QSPI</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan969x-mmc.html">MMC</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan969x-pinctrl.html">GPIO</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan969x-sgpio.html">SGPIO</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan969x-mcan.html">MCAN</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="3">
+    <a class="nav-link" href="sparx5-wdt.html">Hardware Watchdog</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan969x-otp.html">OTP Configuration from Linux userspace</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan969x-usb.html">USB Host Device</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="lan9645x.html">LAN9645x</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="lan9645x-host-use.html">Using LAN9645x with a host board</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="peripherals_overview.html">Peripherals Overview</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="device_tree_link_modes.html">Device Tree Link Modes</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="create-secureboot.html">Creating SecureBoot Images</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="restore-secureboot.html">Restoring SecureBoot Images</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="secureboot-monitor-mode.html">SecureBoot Monitor Mode</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="pcie-rpi4cm.html">PCIe Endpoint with RPI CM4</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="lan966x-spi-host.html">LAN9662 as a SPI host</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="otp-fields.html">Common OTP fields</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../network_overview.html">Network</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tools_overview.html">Tools</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../front_ports.html">Front Ports</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tuning_performance.html">Tuning Network Performance</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../shared_buffers_lan9645x.html">Shared Buffers (LAN9645X)</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">L2 Bridge</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../bridge_configuration.html">Bridge Configuration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Frame Forwarding</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../forwarding_overview.html">Forwarding Overview</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../frame_meta_data.html">Frame Metadata</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../tc/tc-intro.html">TC Introduction</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../tc/tc-flower-vcap.html">TC and VCAP</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../vcap_tool.html">VCAP tool</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Ingress</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../basic_qos.html">Basic QoS</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../dcb_qos.html">DCB QoS Classification</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../tc/tc-is1.html">Classification (IS0/IS1)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../tc/tc-is2.html">ACL (IS2)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../policing.html">Policing</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="../policing_bum_lan9645x.html">Storm Policer (LAN9645X)</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Egress</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../scheduling.html">Scheduling</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../frame_preemption.html">Frame Preemption (deprecated)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../frame_preemption_upstream.html">Frame Preemption</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../shaping.html">Shaping</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../tc/tc-es2.html">Egress ACL (ES2)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../tc/tc-etag.html">Basic VLAN tagging</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../tc/tc-es0.html">Rewriter VLAN tagging (ES0)</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../psfp.html">PSFP</a>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../frer.html">FRER</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="../frer_lan966x.html">LAN966x FRER</a>
+  </li>
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="../frer_lan9645x.html">LAN9645x FRER</a>
+  </li>
+  <li class="nav-item" data-depth="6">
+    <a class="nav-link" href="../frer_sparx5.html">Sparx5/LAN969x FRER</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="5">
+    <a class="nav-link" href="../cqf.html">CQF</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../l3_unicast_routing.html">L3 Unicast Routing</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Protection switching</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../mrp.html">MRP</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../cfm.html">CFM</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../ptp.html">PTP</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ptp_over_hsr.html">PTP over HSR</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../ptp_over_prp.html">PTP over PRP</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../redbox.html">HSR/PRP</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../xdp.html">eXpress Data Path (XDP)</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../port_security.html">802.1X Port Security</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">BSP Releases</span>
+    <span class="version">2026.12</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../index.html">BSP Releases</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">2026.12</a>
+        </li>
+        <li class="version">
+          <a href="../../2026.09/index.html">2026.09</a>
+        </li>
+        <li class="version">
+          <a href="../../2026.06/index.html">2026.06</a>
+        </li>
+        <li class="version">
+          <a href="../../2026.03/index.html">2026.03</a>
+        </li>
+        <li class="version">
+          <a href="../../2025.12/index.html">2025.12</a>
+        </li>
+        <li class="version">
+          <a href="../../2025.09/index.html">2025.09</a>
+        </li>
+        <li class="version">
+          <a href="../../2025.06/index.html">2025.06</a>
+        </li>
+        <li class="version">
+          <a href="../../2025.06-1/index.html">2025.06-1</a>
+        </li>
+        <li class="version">
+          <a href="../../2025.03/index.html">2025.03</a>
+        </li>
+        <li class="version">
+          <a href="../../2024.12/index.html">2024.12</a>
+        </li>
+        <li class="version">
+          <a href="../../2024.09/index.html">2024.09</a>
+        </li>
+        <li class="version">
+          <a href="../../2024.06/index.html">2024.06</a>
+        </li>
+        <li class="version">
+          <a href="../../2024.03/index.html">2024.03</a>
+        </li>
+        <li class="version">
+          <a href="../../2024.03-1/index.html">2024.03-1</a>
+        </li>
+        <li class="version">
+          <a href="../../2023.12/index.html">2023.12</a>
+        </li>
+      </ul>
+    </li>
+    <li class="component">
+      <a class="title" href="#">Older (on AWS)</a>
+      <ul class="versions">
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2023.09-1.html">2023.09-1</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2023.09.html">2023.09</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2023.06.html">2023.06</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2023.03.html">2023.03</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2022.12.html">2022.12</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2022.09.html">2022.09</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2022.06.html">2022.06</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2022.03.html">2022.03</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2021.12.html">2021.12</a>
+        </li>
+        <li class="version">
+          <a href="http://mscc-ent-open-source.s3-eu-west-1.amazonaws.com/public_root/bsp/mscc-brsdk-doc-2021.09.html">2021.09</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">BSP Releases</a></li>
+    <li>Supported HW</li>
+    <li><a href="sparx5.html">Sparx5</a></li>
+    <li><a href="sparx5-wdt.html">Hardware Watchdog</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">2026.12</button>
+  <div class="version-menu">
+    <a class="version is-current" href="sparx5-wdt.html">2026.12</a>
+    <a class="version" href="../../2026.09/supported-hw/sparx5-wdt.html">2026.09</a>
+    <a class="version is-missing" href="../../2026.06/index.html">2026.06</a>
+    <a class="version is-missing" href="../../2026.03/index.html">2026.03</a>
+    <a class="version is-missing" href="../../2025.12/index.html">2025.12</a>
+    <a class="version is-missing" href="../../2025.09/index.html">2025.09</a>
+    <a class="version is-missing" href="../../2025.06/index.html">2025.06</a>
+    <a class="version is-missing" href="../../2025.06-1/index.html">2025.06-1</a>
+    <a class="version is-missing" href="../../2025.03/index.html">2025.03</a>
+    <a class="version is-missing" href="../../2024.12/index.html">2024.12</a>
+    <a class="version is-missing" href="../../2024.09/index.html">2024.09</a>
+    <a class="version is-missing" href="../../2024.06/index.html">2024.06</a>
+    <a class="version is-missing" href="../../2024.03/index.html">2024.03</a>
+    <a class="version is-missing" href="../../2024.03-1/index.html">2024.03-1</a>
+    <a class="version is-missing" href="../../2023.12/index.html">2023.12</a>
+  </div>
+</div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="3">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Sparx5 and LAN969x Watchdog</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>Sparx5 and LAN969x each have a hardware watchdog that Linux exposes as
+<code>/dev/watchdog0</code>, using the standard kernel watchdog API. This page shows how
+to use it from an application, and what to configure to get it working on
+your board.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_what_it_does"><a class="anchor" href="#_what_it_does"></a>1. What it does</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>If the watchdog is not fed in time, it resets the CPU subsystem (VCore) -
+the hardware watchdog itself does not touch the switch core.</p>
+</li>
+<li>
+<p>Before that reset happens, a pretimeout warning fires first. Linux uses it
+to reset the switch core (mainly its PLL and SERDES settings), so the
+bootloader can bring the network back up after the reboot instead of
+finding the switch in whatever state it was left in.</p>
+</li>
+<li>
+<p>If nothing feeds the watchdog after the pretimeout warning, the CPU reset
+follows.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_soc_resources"><a class="anchor" href="#_soc_resources"></a>2. SoC resources</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">SoC</th>
+<th class="tableblock halign-left valign-top">Base address</th>
+<th class="tableblock halign-left valign-top">Clock</th>
+<th class="tableblock halign-left valign-top">IRQ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sparx5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>0x600106000</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ahb_clk</code>, 250 MHz</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GIC SPI 5</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LAN969x</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>0xe0090000</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>fabric_clk</code>, 250 MHz</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GIC SPI 36</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_timeout_limits"><a class="anchor" href="#_timeout_limits"></a>3. Timeout limits</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The requested timeout is split into two equal halves: the pretimeout warning
+comes first, the reset follows one more half-timeout later. Above roughly
+8.6 seconds, the kernel feeds the hardware in the background so the pretimeout
+still arrives close to that mark, while the full requested timeout is honored
+for detecting a hung system.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Requested timeout</th>
+<th class="tableblock halign-left valign-top">Pretimeout warning</th>
+<th class="tableblock halign-left valign-top">Reset at</th>
+<th class="tableblock halign-left valign-top">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1-2 s</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1 s</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.15 s</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3-4 s</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2 s</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.29 s</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5-8 s</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4 s</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">8.59 s</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9 s and above</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">8 s</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">requested + 8.59 s</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">kernel-assisted feeding above the hardware limit</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Feed the watchdog more often than the pretimeout warning interval shown
+above, or the pretimeout fires (and the switch core resets) even if a later
+keepalive would otherwise have prevented the final reset.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_kernel_configuration"><a class="anchor" href="#_kernel_configuration"></a>4. Kernel configuration</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><code>CONFIG_WATCHDOG=y</code></p>
+</li>
+<li>
+<p><code>CONFIG_DW_WATCHDOG=y</code></p>
+</li>
+<li>
+<p><code>CONFIG_WATCHDOG_SYSFS=y</code></p>
+</li>
+<li>
+<p><code>CONFIG_WATCHDOG_PRETIMEOUT_GOV=y</code></p>
+</li>
+<li>
+<p><code>CONFIG_WATCHDOG_PRETIMEOUT_GOV_NOOP=y</code></p>
+</li>
+<li>
+<p><code>CONFIG_WATCHDOG_PRETIMEOUT_DEFAULT_GOV_NOOP=y</code></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>These are already set in <code>microchip_standalone_defconfig</code>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_device_tree_configuration"><a class="anchor" href="#_device_tree_configuration"></a>5. Device tree configuration</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Both SoCs use the same watchdog binding:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-dts hljs" data-lang="dts">watchdog: watchdog@600106000 {
+	compatible = "microchip,sparx5-wdt", "snps,dw-wdt";
+	reg = &lt;0x6 0x00106000 0x1000&gt;;
+	interrupts = &lt;GIC_SPI 5 IRQ_TYPE_EDGE_RISING&gt;;
+	clocks = &lt;&amp;ahb_clk&gt;;
+};</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The interrupt trigger type must be <code>IRQ_TYPE_EDGE_RISING</code>.</p>
+</div>
+<div class="paragraph">
+<p>To get the switch-core reset described above, the switch node also needs the
+same interrupt, named <code>"wdt"</code>, added to its own <code>interrupts</code> and
+<code>interrupt-names</code>. On Sparx5:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-dts hljs" data-lang="dts">switch: switch@600000000 {
+	...
+	interrupt-names = "xtr", "fdma", "ptp", "wdt";
+	interrupts = &lt;GIC_SPI 30 IRQ_TYPE_LEVEL_HIGH&gt;,
+		     &lt;GIC_SPI 25 IRQ_TYPE_LEVEL_HIGH&gt;,
+		     &lt;GIC_SPI 27 IRQ_TYPE_LEVEL_HIGH&gt;,
+		     &lt;GIC_SPI  5 IRQ_TYPE_EDGE_RISING&gt;;
+	...
+};</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>On LAN969x, the switch node has two more interrupts (<code>ptp-ext</code>, <code>oam-vop</code>)
+ahead of <code>wdt</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-dts hljs" data-lang="dts">switch: switch@e0000000 {
+	...
+	interrupt-names = "xtr", "fdma", "ptp", "ptp-ext", "oam-vop", "wdt";
+	interrupts = &lt;GIC_SPI 10 IRQ_TYPE_LEVEL_HIGH&gt;,
+		     &lt;GIC_SPI 88 IRQ_TYPE_LEVEL_HIGH&gt;,
+		     &lt;GIC_SPI  9 IRQ_TYPE_LEVEL_HIGH&gt;,
+		     &lt;GIC_SPI  8 IRQ_TYPE_LEVEL_HIGH&gt;,
+		     &lt;GIC_SPI 74 IRQ_TYPE_LEVEL_HIGH&gt;,
+		     &lt;GIC_SPI 36 IRQ_TYPE_EDGE_RISING&gt;;
+	...
+};</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Both of these are already set up in the shipped device trees. Without the
+<code>"wdt"</code> entry, a watchdog reset still recovers the VCore, but leaves the
+switch core in whatever state it was in, which can prevent netboot on the
+following boot.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_userspace_api"><a class="anchor" href="#_userspace_api"></a>6. UserSpace API</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The watchdog is controlled through <code>/dev/watchdog0</code>, using the generic kernel
+watchdog API: <a href="https://docs.kernel.org/watchdog/watchdog-api.html" class="bare">https://docs.kernel.org/watchdog/watchdog-api.html</a>.</p>
+</div>
+<div class="sect2">
+<h3 id="_ioctls"><a class="anchor" href="#_ioctls"></a>6.1. ioctls</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">ioctl</th>
+<th class="tableblock halign-left valign-top">Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>WDIOC_SETTIMEOUT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Set the timeout in seconds.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>WDIOC_GETTIMEOUT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Read back the configured timeout.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>WDIOC_SETPRETIMEOUT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Any non-zero value enables the pretimeout warning
+(the default); 0 disables it.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>WDIOC_GETPRETIMEOUT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Read back the pretimeout, in seconds.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>WDIOC_GETTIMELEFT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Seconds until reset.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Opening <code>/dev/watchdog0</code> arms the watchdog. From then on, write to the file
+descriptor (or use <code>WDIOC_KEEPALIVE</code>) at least as often as the pretimeout
+interval to keep the board up. Writing the byte <code>V</code> before closing performs a
+magic close, so the kernel keeps feeding the watchdog on your behalf after
+you close the file; closing without it leaves the watchdog armed and unfed.</p>
+</div>
+<div class="paragraph">
+<p>The configured timeout and pretimeout stay in effect after the device is
+closed, so the next application to open <code>/dev/watchdog0</code> inherits them.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_sysfs"><a class="anchor" href="#_sysfs"></a>6.2. sysfs</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Path</th>
+<th class="tableblock halign-left valign-top">Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>/sys/class/watchdog/watchdog0/identity</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Synopsys DesignWare Watchdog</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>/sys/class/watchdog/watchdog0/state</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>active</code> or <code>inactive</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>/sys/class/watchdog/watchdog0/timeout</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Current timeout in seconds, read-only</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>/sys/class/watchdog/watchdog0/pretimeout</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Current pretimeout in seconds</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>/sys/class/watchdog/watchdog0/timeleft</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Seconds left before reset</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>/sys/class/watchdog/watchdog0/options</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Feature bitmask</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>/sys/class/watchdog/watchdog0/bootstatus</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Always reads 0</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>There is no module parameter or writable sysfs attribute for the timeout;
+<code>WDIOC_SETTIMEOUT</code> on an open file descriptor is the only way to change it
+from userspace.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_example_userspace_watchdog_control"><a class="anchor" href="#_example_userspace_watchdog_control"></a>7. Example: userspace watchdog control</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The following shows a demonstration of how to control the watchdog from
+userspace via a small utility called <code>wdtest.c</code>.</p>
+</div>
+<div class="paragraph">
+<p>You can set the timeout and the keepalive interval, which shows how to do
+this in your own application.</p>
+</div>
+<div class="paragraph">
+<p>The program runs for a duration provided via a command line argument, so it
+is possible to see the watchdog in action.</p>
+</div>
+<div class="paragraph">
+<p>There are a few more options that can be used for further testing, but they
+will not be described here.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-c hljs" data-lang="c">// SPDX-License-Identifier: GPL-2.0+
+/* Feed /dev/watchdog0 for a while, then stop and let it reset the board. */
+
+#include &lt;fcntl.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;sys/ioctl.h&gt;
+#include &lt;time.h&gt;
+#include &lt;linux/watchdog.h&gt;
+
+static void usage(const char *me)
+{
+	fprintf(stderr, "usage: %s [-d dev] [-t secs] [-k secs] [-p] [-e] runtime\n", me);
+	fprintf(stderr, "  runtime  keep it alive this many seconds before stopping\n");
+	fprintf(stderr, "  -d dev   watchdog device, default /dev/watchdog0\n");
+	fprintf(stderr, "  -t secs  set the timeout, default leaves it alone\n");
+	fprintf(stderr, "  -k secs  keepalive interval, default 5\n");
+	fprintf(stderr, "  -p       restore interrupt mode if it was cleared\n");
+	fprintf(stderr, "  -e       clear the pretimeout once it fires, then keep it alive\n");
+	exit(1);
+}
+
+/* seconds since the reference taken at t0 */
+static int elapsed(const struct timespec *t0)
+{
+	struct timespec now;
+
+	clock_gettime(CLOCK_MONOTONIC, &amp;now);
+	return (int)(now.tv_sec - t0-&gt;tv_sec);
+}
+
+int main(int argc, char **argv)
+{
+	const char *dev = "/dev/watchdog0";
+	int timeout = 0, runtime = 0, pretimeout = 0, keepalive = 5;
+	int escape = 0, escaped = 0;
+	int fd, val, pre, opt;
+	struct timespec t0;
+
+	while ((opt = getopt(argc, argv, "d:t:k:pe")) != -1) {
+		switch (opt) {
+		case 'd': dev = optarg; break;
+		case 't': timeout = atoi(optarg); break;
+		case 'k': keepalive = atoi(optarg); break;
+		case 'p': pretimeout = 1; break;
+		case 'e': escape = 1; break;
+		default: usage(argv[0]);
+		}
+	}
+
+	/* the runtime is the only positional argument */
+	if (optind != argc - 1)
+		usage(argv[0]);
+
+	runtime = atoi(argv[optind]);
+	if (runtime &lt; 1 || keepalive &lt; 1)
+		usage(argv[0]);
+
+	/* opening the device arms the watchdog and counts as the first ping */
+	fd = open(dev, O_WRONLY);
+	if (fd &lt; 0) {
+		perror(dev);
+		return 1;
+	}
+
+	/* any non-zero pretimeout puts dw_wdt in interrupt mode, the value is a flag */
+	if (pretimeout) {
+		val = 1;
+		if (ioctl(fd, WDIOC_SETPRETIMEOUT, &amp;val))
+			perror("WDIOC_SETPRETIMEOUT");
+	}
+
+	if (timeout) {
+		val = timeout;
+		if (ioctl(fd, WDIOC_SETTIMEOUT, &amp;val))
+			perror("WDIOC_SETTIMEOUT");
+	}
+
+	if (ioctl(fd, WDIOC_GETTIMEOUT, &amp;timeout))
+		timeout = 0;
+	if (ioctl(fd, WDIOC_GETPRETIMEOUT, &amp;pre))
+		pre = 0;
+
+	printf("timeout %d s, pretimeout %d s, keepalive every %d s, kept alive for %d s\n",
+	       timeout, pre, keepalive, runtime);
+	fflush(stdout);
+
+	clock_gettime(CLOCK_MONOTONIC, &amp;t0);
+
+	/* keepalive phase, the board must stay up throughout */
+	while (elapsed(&amp;t0) &lt; runtime) {
+		sleep(keepalive);
+		if (write(fd, "1", 1) != 1)
+			perror("keepalive");
+		if (ioctl(fd, WDIOC_GETTIMELEFT, &amp;val))
+			val = -1;
+		printf("fed at %3d s, timeleft %d s\n", elapsed(&amp;t0), val);
+		fflush(stdout);
+	}
+
+	printf("stopped keepalive at %d s, expecting a reset within %d s\n",
+	       elapsed(&amp;t0), timeout + pre);
+	fflush(stdout);
+
+	/* hold the fd open without pinging, a close would let the kernel take over */
+	clock_gettime(CLOCK_MONOTONIC, &amp;t0);
+	for (;;) {
+		sleep(1);
+		if (ioctl(fd, WDIOC_GETTIMELEFT, &amp;val))
+			val = -1;
+
+		/* timeleft drops below the pretimeout once the interrupt has latched */
+		if (escape &amp;&amp; !escaped &amp;&amp; pre &gt; 0 &amp;&amp; val &gt;= 0 &amp;&amp; val &lt; pre) {
+			int zero = 0;
+
+			if (ioctl(fd, WDIOC_SETPRETIMEOUT, &amp;zero))
+				perror("WDIOC_SETPRETIMEOUT");
+			printf("WDIOC_SETPRETIMEOUT 0 at %d s, feeding from now\n",
+			       elapsed(&amp;t0));
+			escaped = 1;
+		}
+
+		if (escaped &amp;&amp; write(fd, "1", 1) != 1)
+			perror("keepalive");
+
+		printf("%s %3d s, timeleft %d s\n",
+		       escaped ? "fed, ignored" : "unfed for", elapsed(&amp;t0), val);
+		fflush(stdout);
+	}
+	return 0;
+}</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_references"><a class="anchor" href="#_references"></a>8. References</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://docs.kernel.org/watchdog/watchdog-api.html">Watchdog Driver API</a></p>
+</li>
+<li>
+<p><a href="https://elixir.bootlin.com/linux/latest/source/Documentation/devicetree/bindings/watchdog/snps,dw-wdt.yaml">WDT DT Documentation</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  This page was built using <a href="https://antora.org">Antora</a>
+</footer>
+<script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>
